@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mau makan apa hari ini?</title>
+<meta name="claude:search" content="Daftar rekomendasi tempat makan dan kegiatan pasangan di Gading Serpong, Alam Sutera dan BSD. Tabel berisi nama tempat, lokasi, kisaran biaya, estimasi waktu berkendara, menu andalan, link foto lokasi dan menu, serta tips. Bisa difilter per jenis makanan dan diacak untuk memilih tempat. Mirip panduan kuliner atau food guide lokal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#1a1412);--card:light-dark(#fff,#241c19);--ink:light-dark(#1f1714,#f6eee8);--mute:light-dark(#6b5d56,#bcaea6);--chili:#c8361f;--saffron:#ffc23d;--line:light-dark(#eadfd4,#3a2e29)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:var(--chili);color:#fff;padding:clamp(28px,5vw,60px) 0 28px}
+h1{font:800 clamp(32px,5.5vw,52px)/1.05 Sora,system-ui,sans-serif;margin:0 0 12px}
+header p{max-width:68ch;margin:0 0 6px;color:#ffe5dc}
+.pick{margin-top:22px;background:rgba(0,0,0,.18);border-radius:16px;padding:18px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.pick button{font:700 16px "Plus Jakarta Sans",sans-serif;background:var(--saffron);color:#1f1714;border:0;border-radius:12px;padding:12px 18px;min-height:48px;cursor:pointer}
+.pick button:focus-visible,.chips button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#res{font-size:17px}#res b{color:var(--saffron)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
+.chips button{flex:none;font:600 14px "Plus Jakarta Sans",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{padding:24px 0 40px}
+h2{font:700 26px/1.1 Sora,sans-serif;margin:28px 0 6px}
+.sub{color:var(--mute);margin:0 0 12px;font-size:15px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:700;padding:10px;border-bottom:2px solid var(--line);background:light-dark(#fbf3ea,#2b221e)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{font-weight:700;color:var(--chili);width:2.5em}
+td.nm b{display:block;font-size:16px}
+.cat{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:light-dark(#fde7cf,#4a3424);margin-top:4px}
+.nh{background:light-dark(#ffd9d2,#5a2a22)}
+td.c{white-space:nowrap;font-weight:700}
+td.t{white-space:nowrap}
+.ph a{display:inline-block;margin:0 6px 6px 0;padding:6px 10px;border-radius:8px;background:var(--saffron);color:#1f1714;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap}
+.ph a.m{background:light-dark(#1f1714,#f6eee8);color:var(--bg)}
+.tip{color:var(--mute);font-size:14px}
+.note{font-size:13px;color:var(--mute);max-width:80ch;margin-top:24px}
+@media(max-width:860px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-size:13px}.stack td:empty{display:none}.pick{grid-template-columns:1fr}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Mau makan apa hari ini?</h1>
+<p>36 tempat makan dan 12 kegiatan berdua di Gading Serpong, Alam Sutera dan BSD. Waktu tempuh dihitung naik mobil dari Cluster Tesla, Summarecon Serpong, di jam tidak macet.</p>
+<div class="pick"><button id="go" type="button">Acak, pilihkan satu</button><div id="res" aria-live="polite">Bingung? Pilih filter di bawah dulu kalau mau, lalu tekan tombolnya.</div></div>
+</div></header>
+<div class="bar"><div class="wrap chips" id="chips"></div></div>
+<main class="wrap">
+<h2 id="h-food">Kuliner</h2>
+<p class="sub">Diurutkan dari yang paling dekat. Tombol Foto lokasi membuka Google Maps, tombol Foto menu langsung membuka kumpulan foto menu di Google Gambar.</p>
+<table class="stack" id="food"><thead><tr><th>No</th><th>Nama tempat</th><th>Lokasi</th><th>Biaya</th><th>Waktu</th><th>Apa yang enak</th><th>Foto</th><th>Tips</th></tr></thead><tbody></tbody></table>
+<h2 id="h-act">Kegiatan berdua</h2>
+<p class="sub">Bisa digabung dengan tempat makan di dekatnya, misalnya Scientia Square Park pagi lalu sarapan Bakmi Asui.</p>
+<table class="stack" id="act"><thead><tr><th>No</th><th>Nama tempat</th><th>Lokasi</th><th>Biaya</th><th>Waktu</th><th>Apa yang seru</th><th>Foto</th><th>Tips</th></tr></thead><tbody></tbody></table>
+<p class="note">Biaya per orang kecuali disebut lain, dari artikel kuliner 2025–2026 (Merdeka, HaiBunda, iNews, Grab, IDN Times) dan perkiraan; harga dan jam buka bisa berubah, jadi cek Maps sebelum berangkat. Waktu tempuh adalah perkiraan, bisa dua kali lipat di jam pulang kantor atau malam minggu. Label "non-halal" ditandai merah.</p>
+</main>
+<script>
+{
+const F=[
+// [nama, kategori, lokasi, biaya, menit, enak, tips, nonhalal]
+["Mak Gobang","Indonesia","Ruko Faraday, Jl. Scientia Blvd A20-21, Summarecon Serpong","Rp 50–75 rb","3–5 mnt","Nasi liwet jantung pisang, sop buntut, gurame bakar, tahu telur","Paling dekat rumah. Buka 10.00–22.00"],
+["Downtown Walk, Summarecon Mal Serpong","Western & date night","Summarecon Mal Serpong (outdoor), Jl. Boulevard Gading Serpong","Rp 50–150 rb","5–8 mnt","Banyak pilihan dalam satu jalan: Teras by Plataran, Kitchenette, Monsieur Spoon","Enak malam hari, jalan kaki setelah makan"],
+["Teras by Plataran","Indonesia","Downtown Walk GF, Summarecon Mal Serpong","Rp 50–100 rb","5–8 mnt","Tongseng kambing, mie bebek teras, nasi goreng","Suasana teras, cocok makan malam santai"],
+["Remboelan","Indonesia","Summarecon Mal Serpong","Rp 30–100 rb","5–8 mnt","Nasi goreng kambing Menteng, nasi bakar ikan asin peda, perkedel jagung","Pilihan aman kalau ke mal"],
+["Dapur Solo","Indonesia","Summarecon Mal Serpong GF #233","Rp 20–60 rb","5–8 mnt","Selat Solo, serabi, tongseng kambing, bakwan jagung","Murah meriah untuk ukuran mal"],
+["Yakiniku Like","Jepang & Korea","Summarecon Mal Serpong","Rp 75–125 rb","5–8 mnt","Double karubi set, prime karubi","Yakiniku satu orang satu grill, cepat"],
+["Raa Cha Suki & BBQ","Jepang & Korea","Summarecon Mal Serpong 1, lantai 1","Rp 150–175 rb","5–8 mnt","Raa Cha BBQ beef, suki tom yum","Bagus kalau lagi pengin makan lama sambil ngobrol"],
+["Marugame Udon","Jepang & Korea","Summarecon Mal Serpong GF D222–223","Rp 50–75 rb","5–8 mnt","Niku udon, kake udon, tempura","Cepat dan konsisten"],
+["Sushi Hiro","Jepang & Korea","Summarecon Mal Serpong unit 216","Rp 20–120 rb","5–8 mnt","Kani mentai maki, salmon volcano bomb, beef nabe spicy udon","Akhir pekan sering antre, datang sebelum jam 18.00"],
+["Monsieur Spoon","Kafe & dessert","Downtown Walk GF, Summarecon Mal Serpong","Rp 30–100 rb","5–8 mnt","Red velvet cream cheese, chicken curry chausson, tartlet mangga","Untuk dessert atau kopi sore"],
+["Foek Lam","Chinese","Ruko Sentra Gading Blok BA No.17","Rp 30–100 rb","5–8 mnt","Bebek, bakmi, capcay goreng","Chinese food rumahan, porsi bisa dibagi berdua"],
+["Ultramen Ramen","Jepang & Korea","Sentra Gading Serpong DGF-20A","Rp 30–50 rb","5–8 mnt","Original ramen, spicy ramen","Ramen murah, cocok makan cepat"],
+["Bumbu Pekalongan","Indonesia","Ruko Crystal 1, Jl. Gading Golf Blvd 11-12","Rp 50–75 rb","5–8 mnt","Nasi megono, tauto ayam, soto Pekalongan, rawon","Buka dari 08.00, bisa untuk sarapan"],
+["Bakmi Ayam Asui (Aming)","Sarapan & jajanan","Ruko Frankfurt Blok B No.23, Jl. Boulevard Raya Gading Serpong","Rp 40–90 rb","8–10 mnt","Bakmi ayam ala Chinese dengan minyak bawang","Hanya 06.00–13.00, Senin tutup. Bisa mengandung babi, tanya dulu"],
+["Porto Bistreau","Western & date night","Ruko Golden 8 Blok K No.30, Jl. Ki Hajar Dewantara","± Rp 200 rb","8–10 mnt","Fettuccine kari dengan iga sapi, calamari goreng, steak","Pilihan dinner romantis paling dekat"],
+["B'steak Grill & Pancake","Western & date night","Ruko Golden 8, Jl. Boulevard Raya Gading Serpong No.3","Rp 15–170 rb","8–10 mnt","Rib eye saus jamur, fish and chips, onion rings","Steak terjangkau. Tutup 20.00"],
+["Aroma Dermaga Seafood","Seafood","Ruko Gading Serpong AF 1, Jl. Kelapa Puan Raya 33-34","Rp 15–120 rb","8–10 mnt","Baronang bakar, pindang bandeng, kepiting soka telur asin","Pesan beberapa lauk lalu makan bareng"],
+["Warung Ce","Chinese","Ruko Paramount Center 2 B31, Jl. Gading Serpong Blvd","Rp 50–75 rb","8–10 mnt","Nasi goreng sei, babi kecap, samcan pedas","Tutup 21.00",1],
+["Taman Santap Rumah Kayu","Seafood","Jl. Ki Hajar Dewantara No.2, Pakulonan Barat","Rp 40–120 rb","10 mnt","Ikan kue, kepiting goreng tepung, udang saus madu, gurame asam manis","Saung di atas kolam, enak untuk makan malam berdua"],
+["Restoran Tomohon","Indonesia","Ruko Glaze 1 Blok B, Jl. Boulevard Raya No.36","Rp 25–50 rb","10 mnt","Ayam/tuna woku, nasi goreng cakalang, bubur Manado","Masakan Manado, ada menu babi. Tutup 20.00",1],
+["Rumah Makan Putera Lombok","Indonesia","Ruko North Goldfinch RNG No.25","Rp 50–100 rb","10–12 mnt","Ayam taliwang, plecing kangkung, sate rembiga, beberuk","Pedasnya nyata, siapkan es teh"],
+["Hattori Yakiniku","Jepang & Korea","Ruko North Goldfinch 10–11","Rp 100–125 rb","10–12 mnt","Yakiniku dan shabu, tom yum","Bakar-bakar berdua, cocok untuk malam spesial"],
+["Dapoer Anda","Chinese","Ruko North Goldfinch RNG No.50","Rp 50–75 rb","10–12 mnt","Bakmoy, tahu telor, rawon, sop buntut","Menu rumahan Chinese-Jawa"],
+["Rumah Tapi","Indonesia","Ruko North Goldfinch RNG No.35","Rp 25–50 rb","10–12 mnt","Sei sapi asap tumis, sei lidah tumis bayam, ayam asap","Buka sampai 02.00, penyelamat lapar tengah malam"],
+["Kiong Hee Misua","Chinese","Ruko South Goldfinch A26, Jl. Goldfinch Raya","Rp 50–75 rb","10–12 mnt","Misua kuah kari ayam, misua kaldu babi","Kaldu babi ada, kari ayam bisa dipilih",1],
+["Zibaa Kafe Indonesia","Western & date night","Ruko North Goldfinch, Jl. Boulevard Raya Gading Serpong","Rp 40–140 rb","10–12 mnt","Wagyu beef ribs, chicken tikka masala, halloumi caesar salad","Fusion Timur Tengah–India, tempat nyaman"],
+["Ayam Kwali DS88","Indonesia","Ruko Mendrisio 2B, Jl. Boulevard Raya Gading Serpong 21-22","Rp 25–50 rb","12–15 mnt","Ayam bakar kwali original, ayam goreng kremes","Murah dan kenyang"],
+["Waroeng Sunda Express","Indonesia","Mendrisio 1 No.3 Blok A1","Rp 50–75 rb","12–15 mnt","Nasi liwet, gurame bakar, empal, nasi telor pete","Lesehan Sunda rasa rumah"],
+["HungryDomory","Jepang & Korea","Ruko Mendrisio 3 Blok B No.58","Rp 75–100 rb","12–15 mnt","Tori udon, chicken kari udon, yakitori, chicken skin","Udon buatan sendiri"],
+["Mabowl","Jepang & Korea","Pisa Grande K6, Ruko Paramount, Jl. Boulevard Raya Gading Serpong","Rp 50–75 rb","10–12 mnt","Chicken katsu set, beef cube set, miso hot pot","Donburi rapi, cocok makan siang"],
+["Pasar 8 Alam Sutera","Sarapan & jajanan","Pasar 8, Jl. Alam Utama, Alam Sutera","Rp 20–40 rb","20–25 mnt","Soto Kudus Delima, nasi ayam Semarang, martabak 825, bakso gepeng, kopi tarik Kopi Celebes","Kulineran jajan banyak, bagi-bagi porsi berdua"],
+["Flavor Bliss Alam Sutera","Kafe & dessert","Jl. Alam Utama, Alam Sutera","Rp 45–85 rb","20–25 mnt","Sarang Oci (ikan woku, bubur Manado), Buntut Gajah (sop buntut besar)","Area outdoor, ada thrift market dan toko tanaman"],
+["Broadway Alam Sutera","Kafe & dessert","Jl. Alam Utama, Alam Sutera","Rp 30–50 rb","20–25 mnt","Cinnamon roll de Momchi, gelato Gelatossimo, soto Betawi","Jalan bergaya New York, bagus untuk foto berdua"],
+["Bandar Djakarta Alam Sutera","Seafood","Jl. Alam Utama, dekat Pasar 8, Alam Sutera","Rp 100–175 rb","20–25 mnt","Kepiting saus Padang, udang bakar madu, gurame goreng","Seafood pilih sendiri di etalase, ramai saat akhir pekan"],
+["Pesto Autentico","Western & date night","Jl. Jalur Sutera No.28A, Alam Sutera","Rp 100–300 rb","20–25 mnt","Pizza, pasta, dessert Italia","Dinner romantis, reservasi untuk malam minggu"],
+["Hey Beach","Western & date night","Jl. Jalur Sutera No.30A, Alam Sutera","Rp 100–350 rb","20–25 mnt","Lobster black pasta, es krim kelapa, grilled chicken cutlet","Suasana pantai Bali dengan pasir, cocok untuk anniversary"]
+];
+const A=[
+["Scientia Square Park (SQP)","Taman & alam","Jl. Scientia Boulevard, Summarecon Serpong","Rp 50 rb (weekday) / Rp 100 rb (weekend)","3–5 mnt","Taman hijau, kasih makan hewan, roll glider, rope course","Datang pagi jam 06.00–08.00 akhir pekan saat masih sejuk"],
+["Nonton di Summarecon Mal Serpong","Mal & hiburan","Summarecon Mal Serpong, Jl. Boulevard Gading Serpong","± Rp 50–100 rb","5–8 mnt","Bioskop, lalu makan malam di Downtown Walk","Pesan kursi lewat aplikasi bioskop"],
+["Jalan malam Downtown Walk","Mal & hiburan","Summarecon Mal Serpong (outdoor)","Gratis","5–8 mnt","Lampu-lampu, kafe, dessert","Cocok setelah makan malam"],
+["Main mahjong di Babah Ramu","Main & olahraga","Gading Serpong (cek Maps untuk ruko)","Gratis meja, cukup pesan makanan","± 10 mnt","Diajari dari nol oleh pelatih, ada mocktail andalan","Hanya 2 meja, datang awal"],
+["Padel berdua","Main & olahraga","Banyak lapangan di Gading Serpong dan BSD","± Rp 300–500 rb per jam per lapangan","10–20 mnt","Olahraga ringan yang seru untuk pemula","Booking lewat aplikasi sewa lapangan, ajak pasangan lain untuk main ganda"],
+["Wonder Universe, Living World","Main & olahraga","Living World Alam Sutera","Cek harga di lokasi","20–25 mnt","Laser tag, trampoline, sky walk, rope course","Seru untuk pasangan yang suka kompetisi"],
+["IKEA Alam Sutera","Mal & hiburan","Jl. Jalur Sutera Boulevard, Alam Sutera","Gratis (makan ± Rp 50–80 rb)","20–25 mnt","Lihat-lihat ide rumah, lalu makan Swedish meatballs dan es krim","Hindari Sabtu sore, paling ramai"],
+["Broadway & Flavor Bliss","Taman & alam","Jl. Alam Utama, Alam Sutera","Gratis","20–25 mnt","Foto berdua, thrift market, toko tanaman, kafe","Sore menjelang maghrib paling bagus untuk foto"],
+["The Breeze BSD","Taman & alam","Jl. BSD Grand Boulevard, BSD City","Gratis","20–25 mnt","Jalan di tepi danau, banyak restoran","Enak sore sampai malam"],
+["AEON Mall BSD","Mal & hiburan","Jl. BSD Raya Utama, BSD City","Gratis","20–25 mnt","Suasana Jepang, food court jajanan Jepang","Coba jajan di supermarket AEON"],
+["Pameran di ICE BSD","Mal & hiburan","Indonesia Convention Exhibition, BSD City","Tergantung acara","25 mnt","Pameran mobil, kuliner, buku, dan konser","Cek jadwal acara di situs ICE sebelum datang"],
+["Staycation dan Stay & Play Mercure Alam Sutera","Mal & hiburan","Mercure Serpong Alam Sutera","Cek harga paket","20–25 mnt","Paket menginap dengan akses Wonder Universe","Alternatif kalau mau staycation dekat rumah"]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const maps=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+' Tangerang');
+const imgs=q=>'https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q+' menu');
+const area=l=>/Alam Sutera|BSD|Living World/.test(l)?'':' Gading Serpong';
+const row=(r,i,act)=>{const[nm,cat,loc,cost,t,good,tip,nh]=r;const q=nm.replace(/\s*\(.*\)/,'')+area(loc);
+return `<tr data-cat="${esc(cat)}"><td class="n">${i+1}</td><td class="nm"><b>${esc(nm)}</b><span class="cat">${esc(cat)}</span>${nh?' <span class="cat nh">non-halal</span>':''}</td><td>${esc(loc)}</td><td class="c">${esc(cost)}</td><td class="t">${esc(t)}</td><td>${esc(good)}</td><td class="ph"><a href="${maps(q)}" target="_blank" rel="noopener">Foto lokasi</a>${act?'':`<a class="m" href="${imgs(q)}" target="_blank" rel="noopener">Foto menu</a>`}</td><td class="tip">${esc(tip)}</td></tr>`};
+document.querySelector('#food tbody').innerHTML=F.map((r,i)=>row(r,i,0)).join('');
+document.querySelector('#act tbody').innerHTML=A.map((r,i)=>row(r,i,1)).join('');
+const cats=['Semua','Indonesia','Jepang & Korea','Chinese','Western & date night','Seafood','Sarapan & jajanan','Kafe & dessert','Kegiatan berdua'];
+const chips=document.getElementById('chips');let cur='Semua';
+chips.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c==='Semua'}">${esc(c)}</button>`).join('');
+const apply=()=>{const act=cur==='Kegiatan berdua';
+document.querySelectorAll('#food tbody tr').forEach(tr=>tr.hidden=!(cur==='Semua'||tr.dataset.cat===cur));
+document.getElementById('food').hidden=act;document.getElementById('h-food').hidden=act;document.getElementById('h-food').nextElementSibling.hidden=act;
+const showAct=cur==='Semua'||act;['act','h-act'].forEach(id=>document.getElementById(id).hidden=!showAct);document.getElementById('h-act').nextElementSibling.hidden=!showAct;};
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.textContent;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));apply();try{localStorage.setItem('kgs-cat',cur)}catch(_){}});
+try{const s=localStorage.getItem('kgs-cat');if(s&&cats.includes(s)){cur=s;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.textContent===s));apply()}}catch(_){}
+document.getElementById('go').addEventListener('click',()=>{const pool=cur==='Kegiatan berdua'?A:cur==='Semua'?F:F.filter(r=>r[1]===cur);const r=pool[Math.floor(Math.random()*pool.length)];
+document.getElementById('res').innerHTML=`Hari ini: <b>${esc(r[0])}</b>, ${esc(r[4])} dari rumah, ${esc(r[3])}. Coba ${esc(r[5].split(',')[0].toLowerCase())}.`});
+addEventListener('claude:export',e=>e.detail.setRows('#food',[...F,...A].map((r,i)=>({No:i+1,'Nama tempat':r[0],Jenis:r[1],Lokasi:r[2],Biaya:r[3],Waktu:r[4],'Yang enak':r[5],Tips:r[6]}))));
+}
+</script>
+</body>
+</html>
