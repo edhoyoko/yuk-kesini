@@ -11,6 +11,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fffaf3,#1a1412);--card:light-dark(#fff,#241c19);--ink:light-dark(#1f1714,#f6eee8);--mute:light-dark(#6b5d56,#bcaea6);--chili:#c8361f;--saffron:#ffc23d;--line:light-dark(#eadfd4,#3a2e29)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
 header{background:var(--chili);color:#fff;padding:clamp(28px,5vw,60px) 0 28px}
@@ -47,7 +48,7 @@ td.t{white-space:nowrap}
 <body>
 <header><div class="wrap">
 <h1>Mau makan apa hari ini?</h1>
-<p>36 tempat makan dan 12 kegiatan berdua di Gading Serpong, Alam Sutera dan BSD. Waktu tempuh dihitung naik mobil dari Cluster Tesla, Summarecon Serpong, di jam tidak macet.</p>
+<p>51 tempat makan dan 14 kegiatan berdua di Gading Serpong, Alam Sutera dan BSD. Waktu tempuh dihitung naik mobil dari Cluster Tesla, Summarecon Serpong, di jam tidak macet.</p>
 <div class="pick"><button id="go" type="button">Acak, pilihkan satu</button><div id="res" aria-live="polite">Bingung? Pilih filter di bawah dulu kalau mau, lalu tekan tombolnya.</div></div>
 </div></header>
 <div class="bar"><div class="wrap chips" id="chips"></div></div>
@@ -58,7 +59,7 @@ td.t{white-space:nowrap}
 <h2 id="h-act">Kegiatan berdua</h2>
 <p class="sub">Bisa digabung dengan tempat makan di dekatnya, misalnya Scientia Square Park pagi lalu sarapan Bakmi Asui.</p>
 <table class="stack" id="act"><thead><tr><th>No</th><th>Nama tempat</th><th>Lokasi</th><th>Biaya</th><th>Waktu</th><th>Apa yang seru</th><th>Foto</th><th>Tips</th></tr></thead><tbody></tbody></table>
-<p class="note">Biaya per orang kecuali disebut lain, dari artikel kuliner 2025–2026 (Merdeka, HaiBunda, iNews, Grab, IDN Times) dan perkiraan; harga dan jam buka bisa berubah, jadi cek Maps sebelum berangkat. Waktu tempuh adalah perkiraan, bisa dua kali lipat di jam pulang kantor atau malam minggu. Label "non-halal" ditandai merah.</p>
+<p class="note">Biaya per orang kecuali disebut lain, dari artikel kuliner 2025–2026 (Merdeka, HaiBunda, iNews, Grab, IDN Times, Liputan6, Akurat); harga bertanda ± adalah perkiraan; harga dan jam buka bisa berubah, jadi cek Maps sebelum berangkat. Waktu tempuh adalah perkiraan, bisa dua kali lipat di jam pulang kantor atau malam minggu. Label "non-halal" ditandai merah.</p>
 </main>
 <script>
 {
@@ -99,7 +100,22 @@ const F=[
 ["Broadway Alam Sutera","Kafe & dessert","Jl. Alam Utama, Alam Sutera","Rp 30–50 rb","20–25 mnt","Cinnamon roll de Momchi, gelato Gelatossimo, soto Betawi","Jalan bergaya New York, bagus untuk foto berdua"],
 ["Bandar Djakarta Alam Sutera","Seafood","Jl. Alam Utama, dekat Pasar 8, Alam Sutera","Rp 100–175 rb","20–25 mnt","Kepiting saus Padang, udang bakar madu, gurame goreng","Seafood pilih sendiri di etalase, ramai saat akhir pekan"],
 ["Pesto Autentico","Western & date night","Jl. Jalur Sutera No.28A, Alam Sutera","Rp 100–300 rb","20–25 mnt","Pizza, pasta, dessert Italia","Dinner romantis, reservasi untuk malam minggu"],
-["Hey Beach","Western & date night","Jl. Jalur Sutera No.30A, Alam Sutera","Rp 100–350 rb","20–25 mnt","Lobster black pasta, es krim kelapa, grilled chicken cutlet","Suasana pantai Bali dengan pasir, cocok untuk anniversary"]
+["Hey Beach","Western & date night","Jl. Jalur Sutera No.30A, Alam Sutera","Rp 100–350 rb","20–25 mnt","Lobster black pasta, es krim kelapa, grilled chicken cutlet","Suasana pantai Bali dengan pasir, cocok untuk anniversary"],
+["Soto Betawi Bang Ebet","Indonesia","Ruko Madison Grande Blok L No.58, Gading Serpong","± Rp 35–60 rb","8–10 mnt","Soto Betawi kuah santan, daging empuk","Buka 07.00–23.00, cocok sarapan atau makan malam"],
+["Lambe Seafood","Seafood","Ruko Pisa Grande Blok E No.23, Gading Serpong","± Rp 50–150 rb","10–12 mnt","Kerang, udang, cumi, kepiting, ikan bakar bumbu","Baru buka jam 15.00, sampai 22.00"],
+["Uduk Bahagia","Sarapan & jajanan","Pasar Modern Paramount, Tenda Kafe CC Blok U 162–163","± Rp 25–45 rb","8–10 mnt","Nasi uduk, ayam kremes, telur balado, sambal","Buka 11.00–01.00. Sekalian jajan keliling Pasar Modern Paramount"],
+["Kokisari","Sarapan & jajanan","Ruko North Goldfinch RNG No.26, Gading Serpong","± Rp 25–45 rb","10–12 mnt","Nasi uduk ayam goreng, telur balado","Buka 13.00–02.00, pas untuk lapar tengah malam"],
+["Bonbonbites Bakery","Kafe & dessert","Ruko South Sorrento 10, Gading Serpong","± Rp 108 rb per box","12–15 mnt","Donat OG chocolate, cheesy mania, lotus biscoff","Beli satu box untuk dibawa pulang"],
+["SORE Izakaya BSD","Jepang & Korea","BSD City (pusat)","± Rp 75–150 rb","20–25 mnt","Gyoza, spicy ramen, mentai beef cheese","Suasana izakaya, enak untuk malam berdua"],
+["Katsukita, The Breeze","Jepang & Korea","The Breeze, BSD City","± Rp 50–80 rb","20–25 mnt","Chicken cheese katsu set, kake spicy ramen","Lanjut jalan di tepi danau The Breeze"],
+["Hwang Fu Dimsum","Chinese","BSD City","± Rp 30–80 rb","20–25 mnt","Dim sum, shrimp boom, wonton soup","Dim sum terjangkau untuk brunch akhir pekan"],
+["Ujung Pandang Restaurant","Seafood","BSD City","± Rp 60–150 rb","20–25 mnt","Ikan bakar rica-rica, cumi saus Padang, es pisang ijo","Masakan Makassar, jangan lewatkan es pisang ijo"],
+["Lembur Kuring Sunburst","Indonesia","Sunburst, BSD City","± Rp 60–120 rb","20–25 mnt","Gurame terbang, tahu kipas, karedok","Saung Sunda, enak untuk makan siang santai"],
+["Seilera","Western & date night","BSD City","± Rp 60–150 rb","20–25 mnt","Se'i sapi, se'i ikan, nasi jeruk, pasta","Semi kafe, fusion se'i khas NTT"],
+["Umatis Resto & Venue","Indonesia","BSD City","± Rp 60–120 rb","20–25 mnt","Nasi campur ayam betutu, plecing kangkung, sate lilit","Rasa Bali, tempatnya luas"],
+["Restoran Simpang Raya","Indonesia","BSD City","± Rp 40–80 rb","20–25 mnt","Rendang, dendeng, gulai tunjang","Nasi Padang klasik"],
+["Warung Tuman","Indonesia","BSD City (pusat)","± Rp 40–80 rb","20–25 mnt","Telur dadar gaek, pari asam dendeng, ikan nila","Masakan Minang modern, harga bersahabat"],
+["Pondok Kemangi","Seafood","Alam Sutera","± Rp 50–100 rb","20–25 mnt","Gurame, nila, lele dengan aneka bumbu","Pilihan ikan air tawar yang lengkap"]
 ];
 const A=[
 ["Scientia Square Park (SQP)","Taman & alam","Jl. Scientia Boulevard, Summarecon Serpong","Rp 50 rb (weekday) / Rp 100 rb (weekend)","3–5 mnt","Taman hijau, kasih makan hewan, roll glider, rope course","Datang pagi jam 06.00–08.00 akhir pekan saat masih sejuk"],
@@ -113,8 +129,11 @@ const A=[
 ["The Breeze BSD","Taman & alam","Jl. BSD Grand Boulevard, BSD City","Gratis","20–25 mnt","Jalan di tepi danau, banyak restoran","Enak sore sampai malam"],
 ["AEON Mall BSD","Mal & hiburan","Jl. BSD Raya Utama, BSD City","Gratis","20–25 mnt","Suasana Jepang, food court jajanan Jepang","Coba jajan di supermarket AEON"],
 ["Pameran di ICE BSD","Mal & hiburan","Indonesia Convention Exhibition, BSD City","Tergantung acara","25 mnt","Pameran mobil, kuliner, buku, dan konser","Cek jadwal acara di situs ICE sebelum datang"],
-["Staycation dan Stay & Play Mercure Alam Sutera","Mal & hiburan","Mercure Serpong Alam Sutera","Cek harga paket","20–25 mnt","Paket menginap dengan akses Wonder Universe","Alternatif kalau mau staycation dekat rumah"]
+["Staycation dan Stay & Play Mercure Alam Sutera","Mal & hiburan","Mercure Serpong Alam Sutera","Cek harga paket","20–25 mnt","Paket menginap dengan akses Wonder Universe","Alternatif kalau mau staycation dekat rumah"],
+["Mancing di Tirtonadi BSD","Taman & alam","Pemancingan dan Rumah Makan Tirtonadi, BSD City","± Rp 50–150 rb","20–25 mnt","Mancing berdua, lalu ikan hasil pancingan dibakar di tempat","Seru untuk pagi atau sore akhir pekan"],
+["Kulineran malam Pasar Modern Paramount","Mal & hiburan","Pasar Modern Paramount, Gading Serpong","± Rp 50–100 rb berdua","8–10 mnt","Jajan dari satu tenda ke tenda lain","Ramai setelah jam 18.00"]
 ];
+const mins=r=>parseInt(r[4].replace(/\D*/,''))||99;F.sort((a,b)=>mins(a)-mins(b));A.sort((a,b)=>mins(a)-mins(b));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const maps=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+' Tangerang');
 const imgs=q=>'https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q+' menu');
