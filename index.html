@@ -53,11 +53,14 @@ td.t{white-space:nowrap}
 <body>
 <header><div class="wrap">
 <h1>Mau makan apa hari ini?</h1>
-<p>87 tempat makan dan 14 kegiatan berdua di Gading Serpong, Alam Sutera dan BSD. Waktu tempuh dihitung naik mobil dari Cluster Tesla, Summarecon Serpong, di jam tidak macet.</p>
+<p>89 tempat makan, 15 kegiatan dan acara minggu ini berdua di Gading Serpong, Alam Sutera dan BSD. Waktu tempuh dihitung naik mobil dari Cluster Tesla, Summarecon Serpong, di jam tidak macet.</p>
 <div class="pick"><button id="go" type="button">Acak, pilihkan satu</button><div id="res" aria-live="polite">Bingung? Pilih filter di bawah dulu kalau mau, lalu tekan tombolnya.</div></div>
 </div></header>
 <div class="bar"><div class="wrap"><div class="chips" id="chips" aria-label="Kawasan"></div><label class="jn">Jenis makanan <select id="jenis"><option value="">Semua jenis</option><option>Indonesia</option><option>Jepang &amp; Korea</option><option>Chinese</option><option>Western &amp; date night</option><option>Seafood</option><option>Sarapan &amp; jajanan</option><option>Kafe &amp; dessert</option></select></label></div></div>
 <main class="wrap">
+<h2 id="h-ev">Acara minggu ini</h2>
+<p class="sub">Diperbarui otomatis tiap Jumat. Terakhir dicek 25 Desember 2026 untuk 25 Desember – 17 Januari.</p>
+<table class="stack" id="ev"><thead><tr><th>Tanggal</th><th>Acara</th><th>Tempat</th><th>Biaya</th><th>Waktu</th><th>Keterangan</th></tr></thead><tbody></tbody></table>
 <h2 id="h-food">Kuliner</h2>
 <p class="sub">Pilih kawasan di atas, misalnya Hampton, Aniva, Goldfinch atau Maggiore, lalu saring jenis makanannya kalau perlu. Diurutkan dari yang paling dekat. Tombol Foto lokasi membuka Google Maps, tombol Foto menu langsung membuka kumpulan foto menu di Google Gambar.</p>
 <p id="empty" hidden>Belum ada tempat untuk kombinasi kawasan dan jenis ini. Coba pilih "Semua jenis".</p>
@@ -157,9 +160,12 @@ const F=[
 ["La Semplicita","Western & date night","Ruko Pisa Grande 2 Blok G No.7, Gading Serpong","± Rp 70–150 rb","10–12 mnt","Pasta dan pizza Italia autentik","Selasa–Minggu 12.00–21.00, Senin tutup",0,1],
 ["Bakmi Wie Sin","Chinese","Ruko Beryl 1 No.26, Jl. Gading Golf Boulevard","± Rp 40–70 rb","5–8 mnt","Bakmi, locupan, pangsit, bakso ikan","Berdiri sejak 1958. Datang di luar jam makan",1,1],
 ["Bakmie Thing's","Chinese","Ruko Vienna, Jl. Boulevard Raya Gading Serpong No.5","± Rp 40–70 rb","8–10 mnt","Bakmi klasik","Bakmi yang lagi hits di GS",1,1],
-["Bakmie Jambi Ahiung","Sarapan & jajanan","Ruko Opal BF 1 No.1B, Gading Serpong","± Rp 35–60 rb","8–10 mnt","Bakmi Jambi","Buka 05.30–14.30, untuk sarapan",0,1]
+["Bakmie Jambi Ahiung","Sarapan & jajanan","Ruko Opal BF 1 No.1B, Gading Serpong","± Rp 35–60 rb","8–10 mnt","Bakmi Jambi","Buka 05.30–14.30, untuk sarapan",0,1],
+["Tangban (seolleongtang)","Jepang & Korea","Deretan Obihiro Nikudon, Ruko Sorrento, Gading Serpong","± Rp 60–100 rb","12–15 mnt","Sup tulang sapi Korea (seolleongtang)","Baru buka dan lagi ramai di TikTok",0,1],
+["The Hood (tepi danau)","Kafe & dessert","Jl. Symphonia Boulevard W 001, Summarecon Serpong","± Rp 40–150 rb","± 8–10 mnt","Baan Charoen (Thai), HOBO all day dining, Kembang Deli, Udders Ice Cream, Chagee","Baru buka 17 Des 2026. Makan sambil lihat danau, lalu naik perahu kayuh",0,1]
 ];
 const A=[
+["The Hood Gading Serpong","Taman & alam","Jl. Symphonia Boulevard W 001, Summarecon Serpong","Gratis masuk","± 8–10 mnt","Jalan di tepi danau, perahu kayuh, piknik, bioskop XXI","Baru buka 17 Des 2026, buka 10.00–22.00"],
 ["Scientia Square Park (SQP)","Taman & alam","Jl. Scientia Boulevard, Summarecon Serpong","Rp 50 rb (weekday) / Rp 100 rb (weekend)","3–5 mnt","Taman hijau, kasih makan hewan, roll glider, rope course","Datang pagi jam 06.00–08.00 akhir pekan saat masih sejuk"],
 ["Nonton di Summarecon Mal Serpong","Mal & hiburan","Summarecon Mal Serpong, Jl. Boulevard Gading Serpong","± Rp 50–100 rb","5–8 mnt","Bioskop, lalu makan malam di Downtown Walk","Pesan kursi lewat aplikasi bioskop"],
 ["Jalan malam Downtown Walk","Mal & hiburan","Summarecon Mal Serpong (outdoor)","Gratis","5–8 mnt","Lampu-lampu, kafe, dessert","Cocok setelah makan malam"],
@@ -180,7 +186,18 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const maps=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+' Tangerang');
 const imgs=q=>'https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q+' menu');
 const area=l=>/Alam Sutera|BSD|Living World/.test(l)?'':' Gading Serpong';
-const KW=[['Hampton',/Hampton/],['Aniva',/Aniva/],['Goldfinch',/Goldfinch/],['Maggiore',/Maggiore|Magiore/],['Madison Grande',/Madison/],['Pisa Grande & Paramount',/Pisa Grande|Paramount/],['Summarecon Mal & Scientia',/Summarecon Mal|Downtown|Sentra Gading|Scientia/],['Mendrisio & Sorrento',/Mendrisio|Sorrento/],['Boulevard & Golf',/Golden 8|Frankfurt|Crystal|Glaze|Ki Hajar|Kelapa Puan|Vienna|Beryl|Opal|Boulevard/],['Alam Sutera',/Alam Sutera|Living World|Jalur Sutera|Alam Utama/],['BSD',/BSD/]];
+const E=[
+["Setiap hari","The Hood Gading Serpong (baru buka 17 Des)","Jl. Symphonia Boulevard W 001, Summarecon Serpong","Gratis masuk","± 8–10 mnt","Kawasan tepi danau 16 ha, perahu kayuh, 50+ tenant (Baan Charoen, HOBO, Kembang Deli, Chagee), bioskop XXI. Musik mulai 19.00, sebagian acara sampai awal Januari"],
+["s.d. 3 Jan","A Classical Christmas Wunderland","AEON Mall BSD City","Gratis","20–25 mnt","Christmas market, Santa's parade, paduan suara, pop up merchandise Disney"],
+["31 Des","Malam tahun baru: NPD, DJ dan kembang api","AEON Mall BSD City","Gratis","20–25 mnt","NPD 22.00, DJ 23.00, kembang api saat hitung mundur. Kembang api bisa batal kalau ada larangan daerah, seperti tahun lalu"],
+["31 Des","TheOvertunes, panggung Metaphoria","Summarecon Mal Serpong","Cek info mal","5–8 mnt","Panggung musik akhir tahun, paling dekat dari rumah"],
+["31 Des","Kahitna & Arsy Widianto, Cerita Cinta Akhir Tahun","ibis Styles Serpong BSD City","Rp 2,5 jt/orang (dinner) atau Rp 4,998 jt/kamar (menginap)","20–25 mnt","Buffet dinner dan konser. Paket menginap untuk 2 orang termasuk sarapan"],
+["25 Des – 3 Jan","High season Scientia Square Park","Jl. Scientia Boulevard, Summarecon Serpong","Rp 100 rb/orang","3–5 mnt","Wajib pesan tiket paling lambat H-1, berlaku hanya di tanggal yang dipilih"],
+["16 Jan","Sound Groove Festival Vol. 5","Uptown Park, Summarecon Mal Serpong","Cek tiket","5–8 mnt","Festival musik"],
+["17 Jan","LaLaLa Fest 2027","ICE BSD City","Cek tiket","25 mnt","Festival musik"]
+];
+document.querySelector('#ev tbody').innerHTML=E.map(r=>'<tr>'+r.map((c,i)=>`<td${i===0?' class="t"':i===3?' class="c"':''}>${esc(c)}</td>`).join('')+'</tr>').join('');
+const KW=[['Hampton',/Hampton/],['Aniva',/Aniva/],['Goldfinch',/Goldfinch/],['Maggiore',/Maggiore|Magiore/],['Madison Grande',/Madison/],['Pisa Grande & Paramount',/Pisa Grande|Paramount/],['Summarecon Mal & Scientia',/Summarecon Mal|Summarecon Serpong|Downtown|Sentra Gading|Scientia|Symphonia/],['Mendrisio & Sorrento',/Mendrisio|Sorrento/],['Boulevard & Golf',/Golden 8|Frankfurt|Crystal|Glaze|Ki Hajar|Kelapa Puan|Vienna|Beryl|Opal|Boulevard/],['Alam Sutera',/Alam Sutera|Living World|Jalur Sutera|Alam Utama/],['BSD',/BSD/]];
 const kw=l=>(KW.find(([,re])=>re.test(l))||['Gading Serpong lainnya'])[0];
 const row=(r,i,act)=>{const[nm,cat,loc,cost,t,good,tip,nh,vr]=r;const q=nm.replace(/\s*\(.*\)/,'')+area(loc);
 return `<tr data-kw="${esc(kw(loc))}" data-cat="${esc(cat)}"><td class="n">${i+1}</td><td class="nm"><b>${esc(nm)}</b><span class="cat">${esc(kw(loc))}</span> <span class="cat">${esc(cat)}</span>${vr?' <span class="cat vr">viral TikTok</span>':''}${nh?' <span class="cat nh">non-halal</span>':''}</td><td>${esc(loc)}</td><td class="c">${esc(cost)}</td><td class="t">${esc(t)}</td><td>${esc(good)}</td><td class="ph"><a href="${maps(q)}" target="_blank" rel="noopener">Foto lokasi</a>${act?'':`<a class="m" href="${imgs(q)}" target="_blank" rel="noopener">Foto menu</a>`}</td><td class="tip">${esc(tip)}</td></tr>`};
