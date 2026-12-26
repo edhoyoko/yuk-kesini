@@ -2,82 +2,101 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Yuk kesini</title>
-<meta name="claude:search" content="Yuk kesini: pencari tempat makan, kegiatan dan acara di Gading Serpong, Alam Sutera dan BSD. Pilih kawasan ruko (Hampton, Aniva, Goldfinch, Maggiore, dll), lalu pilih mau makan apa. Ada foto, lokasi, harga, menu andalan dan link Maps.">
+<meta name="claude:search" content="Yuk kesini: mau ngapain di Gading Serpong, Alam Sutera dan BSD. Pilih kawasan ruko (Hampton, Aniva, Goldfinch, Maggiore, dll), pilih mau makan apa (bakmi, kopi, matcha, dessert...), 38 ide kegiatan berdua, acara mingguan, urutkan dari lokasi kamu. Ada foto, alamat, harga dan link Maps.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff8f4,#140d0a);--card:light-dark(#fff,#21160f);--ink:light-dark(#1d1612,#f7ede6);--mute:light-dark(#857269,#b9a79d);--line:light-dark(#f1e3da,#3a2a21);--or:#f2541b;--orl:light-dark(#ffe6da,#4a2416)}
+:root{color-scheme:light dark;--bg:light-dark(#fff8f4,#140d0a);--card:light-dark(#fff,#21160f);--ink:light-dark(#1d1612,#f7ede6);--mute:light-dark(#6b5850,#c2b0a6);--line:light-dark(#f0dfd4,#3a2a21);--or:light-dark(#d9440f,#ff7a45);--orbg:#e24a12;--orl:light-dark(#ffe7dc,#47220f);--sh:0 1px 2px rgba(60,30,10,.06),0 4px 14px rgba(60,30,10,.07);--r:16px;--t:180ms cubic-bezier(.2,.7,.3,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
-button,input{font:inherit;color:inherit}
-.app{max-width:520px;margin:0 auto;padding:16px 16px 100px}
-.loc{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mute)}.loc b{color:var(--ink)}
-h1{font:800 clamp(28px,8vw,36px)/1.08 Poppins,sans-serif;margin:8px 0 14px}h1 em{font-style:normal;color:var(--or)}
-h2{font:700 18px/1.2 Poppins,sans-serif;margin:22px 0 10px;display:flex;justify-content:space-between;align-items:baseline}
-h2 button{border:0;background:none;color:var(--or);font-size:13px;font-weight:600;cursor:pointer;min-height:36px}
-.sr{display:flex;gap:8px}.sr input{flex:1;font-size:16px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:0 14px;min-height:50px}
-.sr span{flex:none;width:50px;height:50px;border-radius:14px;background:var(--or);display:grid;place-items:center}
-.cats{display:flex;gap:8px;overflow-x:auto;padding:14px 0 2px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
-.cats button{flex:none;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px;min-height:42px;font-weight:600;font-size:13px;cursor:pointer}
-.cats button i{width:22px;height:22px;border-radius:7px;background:var(--orl);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;color:var(--or)}
-.cats button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#fff}.cats button[aria-pressed=true] i{background:rgba(255,255,255,.25);color:#fff}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,a{font:inherit;color:inherit;touch-action:manipulation}button{cursor:pointer}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.app{max-width:560px;margin:0 auto;padding:12px 16px calc(110px + env(safe-area-inset-bottom))}
+.locb{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:0 14px;min-height:44px;font-size:14px;color:var(--mute);transition:border-color var(--t)}
+.locb svg:first-child{color:var(--or)}.locb b{color:var(--ink);font-weight:600}.locb:hover{border-color:var(--or)}
+h1{font:800 clamp(28px,8vw,36px)/1.1 Poppins,sans-serif;margin:12px 0 14px;text-wrap:balance;letter-spacing:-.01em}h1 em{font-style:normal;color:var(--or)}
+.sub{color:var(--mute);margin:-6px 0 14px;font-size:15px}
+.sec{font:700 19px/1.25 Poppins,sans-serif;margin:28px 0 12px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.sec .n{font-size:13px;color:var(--mute);font-weight:500}.lk{margin-left:auto;border:0;background:none;color:var(--or);font-size:14px;font-weight:600;min-height:44px;padding:0 4px}
+.lbl{margin:20px 0 8px;font-weight:700;font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.sr{display:flex;gap:8px}.sr input{flex:1;font-size:16px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:0 16px;min-height:52px;transition:border-color var(--t),box-shadow var(--t)}
+.sr input:focus{outline:none;border-color:var(--or);box-shadow:0 0 0 3px color-mix(in srgb,var(--or) 25%,transparent)}
+.sb{flex:none;width:52px;height:52px;border-radius:14px;background:var(--orbg);display:grid;place-items:center}
+.kws{display:grid;grid-auto-flow:column;grid-auto-columns:116px;gap:10px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px;scroll-snap-type:x proximity;scrollbar-width:none}.kws::-webkit-scrollbar{display:none}
+.kws button{scroll-snap-align:start;border:2px solid transparent;background:var(--card);border-radius:var(--r);padding:0 0 10px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;align-self:start;box-shadow:var(--sh);overflow:hidden;transition:border-color var(--t),transform var(--t)}
+.kws button:active{transform:scale(.97)}
+.kws .kim{display:block;width:100%;aspect-ratio:4/3;background:var(--orl);overflow:hidden;margin-bottom:6px}
+.kws .kim img{width:100%;height:100%;object-fit:cover;display:block}
+.kws .kim.all{display:grid;place-items:center;color:var(--or)}
+.kws b{font-size:13px;line-height:1.25;padding:0 8px;font-weight:600;min-height:2.5em;display:flex;align-items:center;justify-content:center}.kws small{font-size:12px;color:var(--mute)}
+.kws button[aria-pressed=true]{border-color:var(--or)}.kws button[aria-pressed=true] b{color:var(--or)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:0 16px;min-height:44px;font-weight:600;font-size:14px;transition:background var(--t),color var(--t),border-color var(--t)}
+.cats button[aria-pressed=true]{background:var(--orbg);border-color:var(--orbg);color:#fff}
 .deals{display:grid;grid-auto-flow:column;grid-auto-columns:82%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.deals::-webkit-scrollbar{display:none}
-.deal{scroll-snap-align:start;border:0;text-align:left;border-radius:18px;padding:16px;min-height:130px;background:linear-gradient(135deg,#f2541b,#ff8a3d);color:#fff;cursor:pointer;display:flex;flex-direction:column;gap:4px;position:relative;overflow:hidden}
-.deal small{background:#fff;color:var(--or);font-weight:700;border-radius:8px;padding:2px 8px;align-self:flex-start;font-size:11.5px}
-.deal b{font-size:17px;line-height:1.2}.deal span{font-size:12.5px;opacity:.9}
-.deal:after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.15)}
+.deal{scroll-snap-align:start;border:0;text-align:left;border-radius:18px;padding:16px;min-height:128px;background:linear-gradient(135deg,#c93c0c,#e8601f);color:#fff;display:flex;flex-direction:column;gap:4px;position:relative;overflow:hidden}
+.deal small{background:#fff;color:#c93c0c;font-weight:700;border-radius:8px;padding:2px 8px;align-self:flex-start;font-size:12px}
+.deal b{font-size:17px;line-height:1.25}.deal span{font-size:13px}
+.deal:after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.14)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.pc{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:8px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:3px;position:relative}
-.pc .im{height:92px;border-radius:12px;display:grid;place-items:center;font:800 26px Poppins;color:var(--or);background:var(--orl);margin-bottom:4px}
-.pc b{font-size:13.5px;line-height:1.25}.pc span{font-size:11.5px;color:var(--mute)}.pc .pr{color:var(--or);font-weight:700;font-size:12.5px}
-.sv{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;border:0;background:var(--card);display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15)}
-.sv svg{width:16px;height:16px}
-.list{display:grid;gap:10px}.li{display:grid;grid-template-columns:70px 1fr;gap:12px;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:8px;text-align:left;cursor:pointer}
-.li .im{height:70px;border-radius:12px;display:grid;place-items:center;font:800 20px Poppins;color:var(--or);background:var(--orl)}
-.li b{display:block;font-size:14px}.li span{display:block;font-size:12px;color:var(--mute)}
-.map{position:relative;height:420px;border-radius:20px;background:light-dark(#f3ece5,#1d1410);border:1px solid var(--line);overflow:hidden}
-.map svg.rd{position:absolute;inset:0;width:100%;height:100%}
-.pin{position:absolute;transform:translate(-50%,-50%);border:0;border-radius:99px;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.18);padding:6px 10px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
-.pin i{font-style:normal;background:var(--or);color:#fff;border-radius:99px;padding:0 6px;margin-left:4px}
-.pin.home{background:var(--ink);color:var(--bg)}.pin[aria-pressed=true]{outline:3px solid var(--or)}
-.nav{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(488px,calc(100% - 24px));display:grid;grid-template-columns:repeat(5,1fr);background:var(--or);border-radius:18px;padding:6px;z-index:20;box-shadow:0 8px 24px rgba(242,84,27,.35)}
-.nav button{border:0;background:none;color:#ffd9c9;font-weight:600;font-size:12px;min-height:46px;border-radius:12px;cursor:pointer}
-.nav button[aria-selected=true]{background:#fff;color:var(--or)}
-.det{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto}
-.det .in{max-width:520px;margin:0 auto;padding:0 0 30px}
-.det .hero{height:200px;background:linear-gradient(135deg,#f2541b,#ff9a52);display:flex;align-items:flex-end;padding:16px;color:#fff;font:800 34px/1 Poppins;position:relative}
-.det .bk{position:absolute;top:14px;left:14px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:var(--or);font-size:20px;cursor:pointer}
-.det .bd{padding:16px}.det h3{font:700 22px/1.2 Poppins;margin:0}.det .pr{color:var(--or);font-weight:800;font-size:18px}
+.hs{display:grid;grid-auto-flow:column;grid-auto-columns:46%;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding-bottom:4px}.hs::-webkit-scrollbar{display:none}.hs .pc{scroll-snap-align:start}
+.pc{border:1px solid var(--line);background:var(--card);border-radius:var(--r);text-align:left;cursor:pointer;display:flex;flex-direction:column;position:relative;overflow:hidden;box-shadow:var(--sh);transition:transform var(--t)}
+.pc:active{transform:scale(.98)}
+.pc .im{display:block;aspect-ratio:16/10;background:var(--orl);overflow:hidden}
+.pc .im img{width:100%;height:100%;object-fit:cover;display:block}
+.ini{display:grid!important;place-items:center;font:800 26px Poppins;color:var(--or)}
+.pc .tx{display:flex;flex-direction:column;gap:2px;padding:10px 10px 12px}
+.pc b{font-size:14px;line-height:1.3;font-weight:600}.pc .lo{font-size:12.5px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc .mt{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-top:2px}.pc .pr{color:var(--or);font-weight:700;font-size:13px}
+.ds{font-size:12px;font-weight:600;background:var(--orl);color:var(--or);border-radius:6px;padding:0 6px}
+.sv{position:absolute;top:6px;right:6px;width:44px;height:44px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;color:var(--or)}
+.sv:before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.sv svg{width:17px;height:17px;position:relative}.sv.st{position:static;flex:none}
+.list{display:grid;gap:10px}.li{display:grid;grid-template-columns:76px 1fr;gap:12px;border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:8px;text-align:left;box-shadow:var(--sh)}
+.li .im{height:76px;border-radius:12px;overflow:hidden;display:block;background:var(--orl)}.li .im img{width:100%;height:100%;object-fit:cover}
+.li b{display:block;font-size:15px;font-weight:600}.li span{display:block;font-size:13px;color:var(--mute)}
+.nav{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(528px,calc(100% - 24px));display:grid;grid-template-columns:repeat(4,1fr);background:var(--orbg);border-radius:20px;padding:6px;z-index:20;box-shadow:0 8px 24px rgba(200,60,10,.35)}
+.nav button{border:0;background:none;color:#ffe3d6;font-weight:600;font-size:13px;min-height:48px;border-radius:14px;transition:background var(--t),color var(--t)}
+.nav button[aria-current=page]{background:#fff;color:#c93c0c}
+.det{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;overscroll-behavior:contain}
+.det .in{max-width:560px;margin:0 auto;padding:0 0 30px}
+.det .hero{height:220px;background:linear-gradient(135deg,#c93c0c,#ff9a52);display:flex;align-items:flex-end;padding:16px;color:#fff;font:800 34px/1 Poppins;position:relative}
+.det .hero.ph{padding:0;height:260px;background:var(--orl)}.det .hero.ph img{width:100%;height:100%;object-fit:cover}
+.det .bk{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#c93c0c;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.det .bd{padding:16px}.det h3{font:700 23px/1.25 Poppins;margin:0}.pr.big{color:var(--or);font-weight:800;font-size:19px;margin-top:6px}
 .det .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.det h4{margin:18px 0 6px;font-size:15px}.det p{margin:0;color:var(--mute)}
-.ing{display:flex;flex-wrap:wrap;gap:8px}.ing span{background:var(--orl);color:var(--or);border-radius:10px;padding:6px 10px;font-size:12.5px;font-weight:600}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.acts a,.acts button{border:0;border-radius:14px;min-height:50px;display:grid;place-items:center;font-weight:700;text-decoration:none;cursor:pointer}
-.b1{background:var(--or);color:#fff}.b2{background:var(--orl);color:var(--or)}
-.mock{font-size:12px;color:var(--mute);text-align:center;margin-top:24px}
+.det h4{margin:20px 0 6px;font-size:16px}.det p{margin:0;color:var(--mute)}
+.ing{display:flex;flex-wrap:wrap;gap:8px}.ing span{background:var(--orl);color:var(--or);border-radius:10px;padding:6px 10px;font-size:13px;font-weight:600}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}.acts a{border:0;border-radius:14px;min-height:52px;display:grid;place-items:center;font-weight:700;text-decoration:none}
+.b1{background:var(--orbg);color:#fff}.b2{background:var(--orl);color:var(--or)}
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(20,10,5,.45);display:flex;align-items:flex-end;justify-content:center}
+.sh{background:var(--bg);width:min(560px,100%);border-radius:22px 22px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto;animation:up var(--t)}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.sh .hd{display:flex;justify-content:space-between;align-items:center}.sh h3{margin:0;font-size:20px}
+.x{width:44px;height:44px;border:0;border-radius:50%;background:var(--orl);color:var(--or);font-size:24px;line-height:1}
+.opt{border:1px solid var(--line);background:var(--card);border-radius:14px;min-height:48px;padding:8px 14px;text-align:left;font-weight:600;font-size:14px;transition:border-color var(--t)}
+.opt[aria-pressed=true]{border-color:var(--or);color:var(--or)}
+.opt.gps{display:flex;gap:10px;align-items:center;width:100%;color:var(--or)}.opt.gps span{color:var(--ink)}.opt.gps small{display:block;color:var(--mute);font-weight:400}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.err{color:var(--or);font-size:14px;margin:8px 0 0}
+.clr{margin-top:14px;width:100%;border:0;background:none;color:var(--mute);min-height:44px;text-decoration:underline}
+.foot{font-size:13px;color:var(--mute);text-align:center;margin-top:28px}
 .empty{color:var(--mute);background:var(--card);border-radius:14px;padding:16px}
-
-.lbl{margin:16px 0 6px;font-weight:700;font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
-.kws{display:flex;gap:10px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}.kws::-webkit-scrollbar{display:none}
-.kws button{flex:none;width:112px;border:2px solid transparent;background:var(--card);border-radius:16px;padding:6px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:1px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
-.kws .kim{height:64px;border-radius:11px;background:var(--orl);overflow:hidden;display:grid;place-items:center;font-weight:800;color:var(--or);margin-bottom:4px}
-.kws .kim img{width:100%;height:100%;object-fit:cover}
-.kws b{font-size:12.5px;line-height:1.2}.kws small{font-size:11px;color:var(--mute)}
-.kws button[aria-pressed=true]{border-color:var(--or);background:var(--orl)}
-.cats{padding:2px 0 2px}.cats button{min-height:38px;border-radius:99px;padding:6px 14px}
-.pc .im,.li .im{overflow:hidden}.pc .im img,.li .im img{width:100%;height:100%;object-fit:cover;display:block}
-.pc .im{height:108px}.pc .pr em{font-style:normal;color:var(--mute);font-weight:500;font-size:11px}
-h2 .n{font-size:12.5px;color:var(--mute);font-weight:500;margin-left:6px;margin-right:auto}
-.det .hero.ph{padding:0;height:240px;background:var(--orl)}.det .hero.ph img{width:100%;height:100%;object-fit:cover}
 :focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@media (hover:hover){.pc:hover{transform:translateY(-2px)}.kws button:hover,.cats button:hover{border-color:var(--or)}}
+@media (min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hs{grid-auto-columns:31%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<div class="app" id="app"></div>
-<nav class="nav" id="nav"><button data-v="home" aria-selected="true">Makan</button><button data-v="kegiatan" aria-selected="false">Kegiatan</button><button data-v="acara" aria-selected="false">Acara</button><button data-v="peta" aria-selected="false">Peta</button><button data-v="simpan" aria-selected="false">Simpan</button></nav>
-<div class="det" id="det" hidden role="dialog" aria-modal="true"></div>
+<main class="app" id="app"></main>
+<nav class="nav" id="nav" aria-label="Menu utama"><button data-v="home" aria-current="page">Makan</button><button data-v="kegiatan">Kegiatan</button><button data-v="acara">Acara</button><button data-v="simpan">Favorit</button></nav>
+<div class="det" id="det" hidden role="dialog" aria-modal="true" aria-label="Detail tempat"></div>
+<div class="sheet" id="sheet" hidden></div>
 <script>
 {
 const F=[
@@ -226,9 +245,33 @@ const E=[
 ["16 Jan","Sound Groove Festival Vol. 5","Uptown Park, Summarecon Mal Serpong","Cek tiket","5–8 mnt","Festival musik"],
 ["17 Jan","LaLaLa Fest 2027","ICE BSD City","Cek tiket","25 mnt","Festival musik"]
 ];
-const PH=["mak-gobang","downtown-walk-summarecon-mal-serpong","teras-by-plataran","remboelan","dapur-solo","yakiniku-like","raa-cha-suki-bbq","marugame-udon","sushi-hiro","monsieur-spoon","foek-lam","ultramen-ramen","bumbu-pekalongan","bakmi-ayam-asui-aming","porto-bistreau","b-steak-grill-pancake","aroma-dermaga-seafood","warung-ce","taman-santap-rumah-kayu","restoran-tomohon","rumah-makan-putera-lombok","hattori-yakiniku","dapoer-anda","rumah-tapi","kiong-hee-misua","zibaa-kafe-indonesia","ayam-kwali-ds88","waroeng-sunda-express","hungrydomory","mabowl","pasar-8-alam-sutera","flavor-bliss-alam-sutera","broadway-alam-sutera","bandar-djakarta-alam-sutera","pesto-autentico","hey-beach","soto-betawi-bang-ebet","lambe-seafood","uduk-bahagia","kokisari","bonbonbites-bakery","sore-izakaya-bsd","katsukita-the-breeze","hwang-fu-dimsum","ujung-pandang-restaurant","lembur-kuring-sunburst","seilera","umatis-resto-venue","restoran-simpang-raya","warung-tuman","pondok-kemangi","babykyo-matcha","matcha-bae","ikinari-steak","yarra","steak-21","bakmi-asiu-bakmi-karet","cerita-bakmi","bakmi-jawa-gunung-kidul","mala-kitchen-premium","kebuli-jordan","warung-soto-anak-medan","kwetiau-asap-medan-ayam-geprek-chickboom","noolstrala","rich-table","sukiyaki-rin","donut-cult","tjerita-manis","baobao","noema","sonn","depot-nasi-palapa","bakmi-tjintjang","king-pork-makassar","rempah-sekawan","old-shanghai-pangsit","feng-yun","gorengan-ok","la-semplicita","bakmi-wie-sin","bakmie-thing-s","bakmie-jambi-ahiung","tangban-seolleongtang","the-hood-tepi-danau","agreya-coffee-bsd","fajar-senja-cafe","mong-cafe","tea-cloud","ninety-one-degrees-cafe","kopi-nako-daur-baur","gaise-brunch-bistro","narie-s-eatery-coffee","coffeehouse-by-xroastery","verte","bluu-froyo","ellicious-treats","big-brew-coffee","mie-kangkung-ada-rasa","kangga-gukbab","alam-sunda","juicy-sally","aroem-resto","fluff-ice","kopi-kita-satu","ceng-li","miss-gu-malatang","madame-pho","pringsewu-resto","main-padel-di-lucky-padel","the-hood-gading-serpong","scientia-square-park-sqp","nonton-di-summarecon-mal-serpong","jalan-malam-downtown-walk","main-mahjong-di-babah-ramu","padel-berdua","wonder-universe-living-world","ikea-alam-sutera","broadway-flavor-bliss","the-breeze-bsd","aeon-mall-bsd","pameran-di-ice-bsd","staycation-dan-stay-play-mercure-alam-sutera","mancing-di-tirtonadi-bsd","kulineran-malam-pasar-modern-paramount"];
+A.push(
+["Timezone Summarecon Mal Serpong","Main & olahraga","Summarecon Mal Serpong Lt. 2, Jl. Boulevard Gading Serpong","± Rp 100–250 rb berdua","-","Laser tag sampai 24 pemain, VR Hologate, 8 lajur social bowling, 133 mesin game","Isi saldo lewat Timezone Fun App, sering ada promo"],
+["SpinCity Bowling & Q Billiard","Main & olahraga","The Breeze, BSD Green Office Park, Jl. BSD Grand Boulevard, BSD City","Cek harga per game","-","Bowling, biliar, bar & lounge","Lanjut jalan sore di tepi danau The Breeze"],
+["Karaoke Show Time Ararasa","Mal & hiburan","Mall Ararasa BSD Lt. 2, Jl. BSD Raya Utama","Mulai Rp 20 rb per orang","-","Karaoke ruang privat, muat sampai 25 orang","Ajak teman untuk double date"],
+["8Bit Superstore BSD","Main & olahraga","Eastvara Mall Zona DE Blok D21–D22, Jl. BSD Boulevard Utara","Tergantung koin","-","Ratusan mesin capit dengan hadiah unik, ada Loopline cafe","Tantangan: siapa dapat boneka duluan"],
+["Fun & Fit Trampoline Park","Main & olahraga","QBig BSD City Blok G, Jl. BSD Raya Utama","Rp 80 rb/jam, Rp 120 rb seharian","-","Trampolin, olahraga sambil ketawa","Buka 10.00–22.00, pakai kaus kaki khusus"],
+["BSD Xtreme Park","Main & olahraga","Jl. Damai Foresta, Sampora, Cisauk, BSD","Tergantung wahana","-","Go-kart, paintball, panjat tebing, skatepark, bike park","Pakai baju yang boleh kotor"],
+["Ocean Park BSD","Taman & alam","Jl. Pahlawan Seribu, Lengkong Gudang, Serpong","Rp 65 rb weekday / Rp 100 rb weekend","-","Kolam ombak, sungai arus 500 m, seluncuran","Buka 11.00–16.00 (Sab–Min 09.00), datang pagi"],
+["Berkuda di Branchsto","Taman & alam","Jl. BSD Raya Pusat, Pagedangan, BSD","Mulai Rp 35 rb","-","Berkuda, pony ride, ATV, panahan, restoran ala country","Buka 09.00–17.00, enak pagi hari"],
+["Sakura Park AEON Mall BSD","Taman & alam","Depan AEON Mall BSD City, Jl. BSD Raya Utama","Gratis","-","Lampu pohon sakura, foto berdua","Paling cantik sore menjelang malam"],
+["Live music Hampton Square","Mal & hiburan","Hampton Square, Jl. Gading Serpong Boulevard, Medang","Gratis","-","Area outdoor luas, live music, yoga & pilates komunitas, banyak tenant makanan","Cek IG Hampton Square untuk jadwal acara"],
+["Malam minggu di Summarecon Mal Serpong","Mal & hiburan","Summarecon Mal Serpong, Jl. Boulevard Gading Serpong","Gratis","-","Live music mulai 19.30 Sabtu & Minggu, banyak promo","Parkir lebih mudah sebelum jam 18.00"],
+["Live music Paradise Walk","Mal & hiburan","Mall Paradise Walk, Jl. Puspiptek Raya, Serpong","Gratis","-","Live music Sabtu malam di atrium, area outdoor","Cocok setelah makan malam"],
+["Jalan sore QBig BSD","Taman & alam","QBig BSD City, Jl. BSD Raya Utama, Lengkong Kulon","Gratis","-","Taman, kolam dan lampu, suasana intim malam hari","Sekalian makan di restoran sekitar plaza"],
+["Sunset di Eastvara","Taman & alam","Eastvara Mall, Jl. BSD Boulevard Utara, Cijantra","Gratis","-","Makan dan ngopi sambil lihat matahari terbenam di tepi air, area ramah hewan","Datang jam 17.00 untuk sunset"],
+["Belanja di Jakarta Premium Outlets","Mal & hiburan","Jl. Jalur Sutera Boulevard No. 41, Alam Sutera","Gratis masuk","-","Outlet brand, air mancur ikonik, area outdoor","Sore sampai malam paling enak"],
+["Nonton & arcade di Teras Kota","Mal & hiburan","Teras Kota, Jl. Pahlawan Seribu, BSD City","± Rp 50–100 rb","-","Bioskop, arcade, banyak restoran","Alternatif saat SMS ramai"],
+["Car Free Day BSD","Taman & alam","Jl. BSD Grand Boulevard, BSD City (Minggu pagi)","Gratis","-","Jalan pagi, sepeda, jajan sarapan","Datang sebelum jam 08.00"],
+["Sepeda & jogging The Breeze","Main & olahraga","The Breeze, BSD Green Office Park","Gratis","-","Jalur sepeda, jogging track, lapangan basket","Pagi atau sore, lanjut ngopi"],
+["Golf & driving range Damai Indah BSD","Main & olahraga","Damai Indah Golf BSD Course, BSD City","Cek harga driving range","-","Driving range, lapangan karya Jack Nicklaus, kolam & tenis","Coba driving range dulu kalau pemula"],
+["Driving range Gading Raya","Main & olahraga","Gading Raya Padang Golf, Gading Serpong","Cek harga di lokasi","-","Latihan pukulan golf berdua","Sore lebih sejuk"],
+["Museum Benteng Heritage","Seni & budaya","Jl. Cilame No. 20, Pasar Lama, Tangerang","Cek harga tiket","-","Museum di bangunan Tionghoa abad ke-17, lalu kulineran Pasar Lama","Tur dipandu, lanjut jajan malam di Pasar Lama"],
+["Ramen Village AEON BSD","Mal & hiburan","AEON Mall BSD City, Jl. BSD Raya Utama","± Rp 100–200 rb berdua","-","Deretan kedai ramen Jepang, jajan supermarket Jepang","Hindari jam makan siang akhir pekan"]
+);
+const PH=["mak-gobang", "downtown-walk-summarecon-mal-serpong", "teras-by-plataran", "remboelan", "dapur-solo", "yakiniku-like", "raa-cha-suki-bbq", "marugame-udon", "sushi-hiro", "monsieur-spoon", "foek-lam", "ultramen-ramen", "bumbu-pekalongan", "bakmi-ayam-asui-aming", "porto-bistreau", "b-steak-grill-pancake", "aroma-dermaga-seafood", "warung-ce", "taman-santap-rumah-kayu", "restoran-tomohon", "rumah-makan-putera-lombok", "hattori-yakiniku", "dapoer-anda", "rumah-tapi", "kiong-hee-misua", "zibaa-kafe-indonesia", "ayam-kwali-ds88", "waroeng-sunda-express", "hungrydomory", "mabowl", "pasar-8-alam-sutera", "flavor-bliss-alam-sutera", "broadway-alam-sutera", "bandar-djakarta-alam-sutera", "pesto-autentico", "hey-beach", "soto-betawi-bang-ebet", "lambe-seafood", "uduk-bahagia", "kokisari", "bonbonbites-bakery", "sore-izakaya-bsd", "katsukita-the-breeze", "hwang-fu-dimsum", "ujung-pandang-restaurant", "lembur-kuring-sunburst", "seilera", "umatis-resto-venue", "restoran-simpang-raya", "warung-tuman", "pondok-kemangi", "babykyo-matcha", "matcha-bae", "ikinari-steak", "yarra", "steak-21", "bakmi-asiu-bakmi-karet", "cerita-bakmi", "bakmi-jawa-gunung-kidul", "mala-kitchen-premium", "kebuli-jordan", "warung-soto-anak-medan", "kwetiau-asap-medan-ayam-geprek-chickboom", "noolstrala", "rich-table", "sukiyaki-rin", "donut-cult", "tjerita-manis", "baobao", "noema", "sonn", "depot-nasi-palapa", "bakmi-tjintjang", "king-pork-makassar", "rempah-sekawan", "old-shanghai-pangsit", "feng-yun", "gorengan-ok", "la-semplicita", "bakmi-wie-sin", "bakmie-thing-s", "bakmie-jambi-ahiung", "tangban-seolleongtang", "the-hood-tepi-danau", "agreya-coffee-bsd", "fajar-senja-cafe", "mong-cafe", "tea-cloud", "ninety-one-degrees-cafe", "kopi-nako-daur-baur", "gaise-brunch-bistro", "narie-s-eatery-coffee", "coffeehouse-by-xroastery", "verte", "bluu-froyo", "ellicious-treats", "big-brew-coffee", "mie-kangkung-ada-rasa", "kangga-gukbab", "alam-sunda", "juicy-sally", "aroem-resto", "fluff-ice", "kopi-kita-satu", "ceng-li", "miss-gu-malatang", "madame-pho", "pringsewu-resto", "main-padel-di-lucky-padel", "the-hood-gading-serpong", "scientia-square-park-sqp", "nonton-di-summarecon-mal-serpong", "jalan-malam-downtown-walk", "main-mahjong-di-babah-ramu", "padel-berdua", "wonder-universe-living-world", "ikea-alam-sutera", "broadway-flavor-bliss", "the-breeze-bsd", "aeon-mall-bsd", "pameran-di-ice-bsd", "staycation-dan-stay-play-mercure-alam-sutera", "mancing-di-tirtonadi-bsd", "kulineran-malam-pasar-modern-paramount", "timezone-summarecon-mal-serpong", "spincity-bowling-q-billiard", "karaoke-show-time-ararasa", "fun-fit-trampoline-park", "bsd-xtreme-park", "ocean-park-bsd", "berkuda-di-branchsto", "sakura-park-aeon-mall-bsd", "live-music-hampton-square", "malam-minggu-di-summarecon-mal-serpong", "live-music-paradise-walk", "jalan-sore-qbig-bsd", "belanja-di-jakarta-premium-outlets", "nonton-arcade-di-teras-kota", "car-free-day-bsd", "golf-driving-range-damai-indah-bsd", "museum-benteng-heritage", "ramen-village-aeon-bsd"];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KW=[['Hampton',/Hampton/],['Aniva',/Aniva/],['Goldfinch',/Goldfinch/],['Maggiore',/Maggiore|Magiore/],['Madison Grande',/Madison/],['Pisa Grande & Paramount',/Pisa Grande|Paramount/],['Summarecon & Scientia',/Summarecon Mal|Summarecon Serpong|Downtown|Sentra Gading|Scientia|Symphonia/],['Mendrisio & Sorrento',/Mendrisio|Sorrento/],['Boulevard & Golf',/Golden 8|Frankfurt|Crystal|Glaze|Ki Hajar|Kelapa Puan|Vienna|Beryl|Opal|Boulevard/],['Alam Sutera',/Alam Sutera|Living World|Jalur Sutera|Alam Utama/],['BSD',/BSD/]];
+const KW=[['Hampton',/Hampton/],['Aniva',/Aniva/],['Goldfinch',/Goldfinch/],['Maggiore',/Maggiore|Magiore/],['Madison Grande',/Madison/],['Pisa Grande & Paramount',/Pisa Grande|Paramount/],['Summarecon & Scientia',/Summarecon Mal|Summarecon Serpong|Downtown|Sentra Gading|Scientia|Symphonia|Unity Building/],['Mendrisio & Sorrento',/Mendrisio|Sorrento/],['Alam Sutera',/Alam Sutera|Living World|Jalur Sutera|Alam Utama/],['BSD',/BSD|QBig|Eastvara|Teras Kota|Ocean Park|Pahlawan Seribu|Cisauk|Pagedangan|Ararasa/],['Serpong & Tangerang',/Puspiptek|Pasar Lama|Cilame/],['Boulevard & Golf',/Golden 8|Frankfurt|Crystal|Glaze|Ki Hajar|Kelapa Puan|Vienna|Beryl|Opal|Boulevard/]];
 const kw=l=>(KW.find(([,re])=>re.test(l))||['Gading Serpong lainnya'])[0];
 const price=c=>{const m=String(c).match(/(\d+(?:[.,]\d+)?)\s*(?:–\s*\d+(?:[.,]\d+)?\s*)?(rb|jt)?/);if(!m)return 999;const n=parseFloat(m[1].replace(',','.'));return m[2]==='jt'?n*1000:n};
 const area=l=>/Alam Sutera|BSD|Living World/.test(l)?'':' Gading Serpong';
@@ -242,66 +285,102 @@ const K=A.map((r,i)=>({id:'a'+i,t:'kegiatan',nm:r[0],cat:r[1],loc:r[2],cost:r[3]
 const V=E.map((r,i)=>({id:'e'+i,t:'acara',when:r[0],nm:r[1],loc:r[2],cost:r[3],time:r[4],good:r[5],kw:kw(r[2])}));
 const ALL=[...P,...K,...V];
 const ini=x=>x.nm.replace(/[^A-Za-z ]/g,'').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-const FOOD=[['Semua',null],['Bakmi & mie',x=>/bakmi|bakmie|mie|misua|kwetiau|udon|ramen|pho|malatang/i.test(x.nm+x.good)],['Kopi & kafe',x=>/kopi|coffee|matcha|cafe|kafe|tea/i.test(x.nm+x.good)],['Dessert',x=>x.cat==='Kafe & dessert'&&/donat|gelato|cheesecake|es |froyo|bingsu|ice|pastry|baked|cake|tart|cinnamon|jus|brookies/i.test(x.nm+x.good)],['Masakan Indonesia',x=>x.cat==='Indonesia'],['Jepang & Korea',x=>x.cat==='Jepang & Korea'],['Chinese',x=>x.cat==='Chinese'],['Seafood',x=>x.cat==='Seafood'],['Steak & date night',x=>x.cat==='Western & date night'],['Sarapan & jajanan',x=>x.cat==='Sarapan & jajanan'],['Halal',x=>!x.nh],['Di bawah 50 rb',x=>x.p<=50]];
-const KWS=[...KW.map(k=>k[0]),'Gading Serpong lainnya'];
-const KWORDER=['Hampton','Aniva','Goldfinch','Maggiore','Madison Grande','Pisa Grande & Paramount','Summarecon & Scientia','Boulevard & Golf','Mendrisio & Sorrento','Gading Serpong lainnya','Alam Sutera','BSD'];
-let st={v:'home',q:'',food:'Semua',kw:''},saved=[];
+const T=x=>x.nm+' '+x.good;
+const FOOD=[['Semua',null],
+['Bakmi & mie',x=>{const re=/bakmi|bakmie|\bmie\b|misua|kwetiau|udon|ramen|\bpho\b|malatang|pangsit|noodle/i;return re.test(x.nm)||re.test(x.good.split(',')[0])}],
+['Kopi & kafe',x=>/kopi|coffee|\bcafe\b/i.test(x.nm)||(x.cat==='Kafe & dessert'&&/kopi|coffee|latte|espresso/i.test(x.good))],
+['Matcha',x=>/matcha/i.test(T(x))],
+['Dessert',x=>x.cat==='Kafe & dessert'&&/donat|donut|gelato|cheesecake|froyo|bingsu|ice|es krim|pastry|cake|tart|cinnamon|brookies|dessert|bakery|croissant|mochi|cookies|roti/i.test(T(x))],
+['Masakan Indonesia',x=>x.cat==='Indonesia'],
+['Jepang & Korea',x=>x.cat==='Jepang & Korea'],
+['Chinese',x=>x.cat==='Chinese'],
+['Seafood',x=>x.cat==='Seafood'],
+['Steak & date night',x=>x.cat==='Western & date night'],
+['Sarapan & jajanan',x=>x.cat==='Sarapan & jajanan'],
+['Halal',x=>!x.nh],
+['Di bawah 50 rb',x=>x.p<=50]];
+const ACT=[['Semua',null],['Main & olahraga',x=>x.cat==='Main & olahraga'],['Taman & alam',x=>x.cat==='Taman & alam'],['Mal & hiburan',x=>x.cat==='Mal & hiburan'],['Seni & budaya',x=>x.cat==='Seni & budaya'],['Gratis',x=>/gratis/i.test(x.cost)]];
+const KWORDER=['Hampton','Aniva','Goldfinch','Maggiore','Madison Grande','Pisa Grande & Paramount','Summarecon & Scientia','Boulevard & Golf','Mendrisio & Sorrento','Gading Serpong lainnya','Alam Sutera','BSD','Serpong & Tangerang'];
+const KIMG={'Hampton':'hampton','Aniva':'aniva','Goldfinch':'goldfinch','Maggiore':'maggiore','Madison Grande':'madison-grande','Pisa Grande & Paramount':'pisa-grande-paramount','Summarecon & Scientia':'summarecon-scientia','Boulevard & Golf':'boulevard-golf','Mendrisio & Sorrento':'mendrisio-sorrento','Gading Serpong lainnya':'gading-serpong-lainnya','Alam Sutera':'alam-sutera','BSD':'bsd'};
+const CO={'Summarecon & Scientia':[-6.2407,106.6285],'Hampton':[-6.2565,106.6150],'Aniva':[-6.2685,106.6080],'Goldfinch':[-6.2335,106.6230],'Maggiore':[-6.2395,106.6110],'Madison Grande':[-6.2475,106.6090],'Pisa Grande & Paramount':[-6.2650,106.6185],'Boulevard & Golf':[-6.2450,106.6255],'Mendrisio & Sorrento':[-6.2345,106.6160],'Gading Serpong lainnya':[-6.2490,106.6220],'Alam Sutera':[-6.2235,106.6530],'BSD':[-6.3000,106.6530],'Serpong & Tangerang':[-6.2600,106.6600]};
+const LL={'Live music Paradise Walk':[-6.3420,106.6720],'Museum Benteng Heritage':[-6.1780,106.6310]};
+const PRESET=[['Cluster Tesla (rumah)',-6.2330,106.6305],...KWORDER.filter(k=>KIMG[k]).map(k=>[k,...CO[k]])];
+const ll=x=>LL[x.nm]||CO[x.kw];
+const km=(a,b)=>{const R=6371,r=Math.PI/180,dl=(b[0]-a[0])*r,dg=(b[1]-a[1])*r,s=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(s))*1.3};
+let st={v:'home',q:'',food:'Semua',act:'Semua',kw:''},saved=[],me=null;
 try{saved=JSON.parse(localStorage.getItem('ykb-saved')||'[]')}catch(_){}
+try{me=JSON.parse(localStorage.getItem('ykb-loc')||'null')}catch(_){}
+const dist=x=>me?km([me.lat,me.lng],ll(x)):null;
+const dtxt=x=>{const d=dist(x);if(d==null)return'';return d<1?'< 1 km':'± '+(Math.round(d*2)/2).toString().replace('.',',')+' km'};
+const byD=a=>me?[...a].sort((p,q)=>dist(p)-dist(q)):a;
 const isS=id=>saved.includes(id);
-const heart=id=>`<svg viewBox="0 0 24 24" fill="${isS(id)?'#f2541b':'none'}" stroke="#f2541b" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.5 12 21 12 21z"/></svg>`;
-const ph=(x,cls)=>x.img?`<span class="${cls}"><img src="${x.img}" alt="" loading="lazy" decoding="async"></span>`:`<span class="${cls}">${esc(ini(x))}</span>`;
+const heart=id=>`<svg viewBox="0 0 24 24" fill="${isS(id)?'currentColor':'none'}" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.5 12 21 12 21z"/></svg>`;
+const PIN='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+const ph=(x,cls)=>x.img?`<span class="${cls}"><img src="${x.img}" alt="" loading="lazy" decoding="async" width="300" height="170"></span>`:`<span class="${cls} ini">${esc(ini(x))}</span>`;
 const short=l=>String(l).split(',')[0];
-const pc=x=>`<div class="pc" data-id="${x.id}" role="button" tabindex="0">${ph(x,'im')}<b>${esc(x.nm)}</b><span>${esc(short(x.loc))}</span><span class="pr">${esc(x.cost)}${x.nh?' <em>non-halal</em>':''}</span><button class="sv" data-sv="${x.id}" aria-label="Simpan">${heart(x.id)}</button></div>`;
-const li=x=>`<button class="li" data-id="${x.id}">${ph(x,'im')}<span><b>${esc(x.nm)}</b><span>${esc(x.when?x.when+' · ':'')}${esc(short(x.loc))}</span><span>${esc(x.good)}</span></span></button>`;
-const filt=()=>{const f=FOOD.find(k=>k[0]===st.food)[1],q=st.q.toLowerCase().trim();return P.filter(x=>(!f||f(x))&&(!st.kw||x.kw===st.kw)&&(!q||(x.nm+' '+x.good+' '+x.kw+' '+x.cat+' '+x.loc).toLowerCase().includes(q)))};
+const pc=x=>`<div class="pc" data-id="${x.id}" role="button" tabindex="0" aria-label="${esc(x.nm)}">${ph(x,'im')}<span class="tx"><b>${esc(x.nm)}</b><span class="lo">${esc(short(x.loc))}</span><span class="mt"><span class="pr">${esc(x.cost)}</span>${dtxt(x)?`<span class="ds">${dtxt(x)}</span>`:''}</span></span>${x.t!=='acara'?`<button class="sv" data-sv="${x.id}" aria-label="Simpan ke favorit" aria-pressed="${isS(x.id)}">${heart(x.id)}</button>`:''}</div>`;
+const li=x=>`<button class="li" data-id="${x.id}">${ph(x,'im')}<span><b>${esc(x.nm)}</b><span>${esc(x.when?x.when+' · ':'')}${esc(short(x.loc))}</span><span class="g">${esc(x.good)}</span></span></button>`;
+const match=(x,q)=>!q||(x.nm+' '+x.good+' '+x.kw+' '+x.cat+' '+x.loc).toLowerCase().includes(q);
+const filtF=()=>{const f=FOOD.find(k=>k[0]===st.food)[1],q=st.q.toLowerCase().trim();return byD(P.filter(x=>(!f||f(x))&&(!st.kw||x.kw===st.kw)&&match(x,q)))};
+const filtA=()=>{const f=ACT.find(k=>k[0]===st.act)[1];return byD(K.filter(x=>!f||f(x)))};
 const cnt={};P.forEach(x=>cnt[x.kw]=(cnt[x.kw]||0)+1);
-const cover={};P.forEach(x=>{if(x.img&&!cover[x.kw])cover[x.kw]=x.img});P.filter(x=>x.vr&&x.img).forEach(x=>{if(!cover[x.kw+'!']){cover[x.kw+'!']=1;cover[x.kw]=x.img}});
-const POS={'Summarecon & Scientia':[68,54],'Boulevard & Golf':[40,40],'Goldfinch':[22,22],'Maggiore':[30,12],'Hampton':[36,28],'Aniva':[30,47],'Madison Grande':[24,61],'Pisa Grande & Paramount':[34,70],'Mendrisio & Sorrento':[24,37],'Gading Serpong lainnya':[52,80],'Alam Sutera':[82,26],'BSD':[70,90]};
 const app=document.getElementById('app');
-const render=()=>{document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===st.v));
-if(st.v==='home'){const r=filt(),on=st.q||st.food!=='Semua'||st.kw;
-app.innerHTML=`<div class="loc"><svg width="14" height="14" viewBox="0 0 24 24" fill="#f2541b"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Gading Serpong · Alam Sutera · BSD</div>
-<h1>Yuk kesini, <em>makan di mana?</em></h1>
-<div class="sr"><input id="q" type="search" placeholder="Cari tempat, menu atau ruko" value="${esc(st.q)}" aria-label="Cari"><span aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span></div>
-<p class="lbl">Pilih kawasan</p>
-<div class="kws"><button type="button" data-kw="" aria-pressed="${!st.kw}"><span class="kim all">Semua</span><b>Semua</b><small>${P.length}</small></button>${KWORDER.filter(k=>cnt[k]).map(k=>`<button type="button" data-kw="${esc(k)}" aria-pressed="${st.kw===k}"><span class="kim">${cover[k]?`<img src="${cover[k]}" alt="" loading="lazy">`:''}</span><b>${esc(k)}</b><small>${cnt[k]} tempat</small></button>`).join('')}</div>
-<p class="lbl">Mau makan apa?</p>
-<div class="cats">${FOOD.map(([n])=>`<button type="button" data-c="${esc(n)}" aria-pressed="${st.food===n}">${esc(n)}</button>`).join('')}</div>
-${on?`<h2>${st.kw?esc(st.kw):'Semua kawasan'}${st.food!=='Semua'?' · '+esc(st.food):''} <small class="n">${r.length} tempat</small>${st.kw||st.food!=='Semua'?'<button data-reset>Reset</button>':''}</h2>${r.length?`<div class="grid">${r.map(pc).join('')}</div>`:'<p class="empty">Belum ada yang cocok di sini. Coba jenis makanan lain atau kawasan lain.</p>'}`:
-`<h2>Acara & promo <button data-go="acara">Lihat semua</button></h2><div class="deals">${V.map(x=>`<button class="deal" data-id="${x.id}"><small>${esc(x.when)}</small><b>${esc(x.nm)}</b><span>${esc(x.cost)} · ${esc(short(x.loc))}</span></button>`).join('')}</div>
-<h2>Lagi ramai</h2><div class="grid">${P.filter(x=>x.vr).slice(0,8).map(pc).join('')}</div>
-<h2>Kegiatan berdua</h2><div class="list">${K.slice(0,6).map(li).join('')}</div>
-<h2>Semua tempat makan <small class="n">${P.length}</small></h2><div class="grid">${P.filter(x=>!x.vr).map(pc).join('')}</div>`}
-<p class="mock">Data dari artikel, TikTok dan Instagram, diperbarui tiap Jumat. Foto dari Google; cek jam buka sebelum berangkat.</p>`;}
-else if(st.v==='peta'){
-app.innerHTML=`<h1>Peta <em>kawasan</em></h1><p style="color:var(--mute);margin:-6px 0 12px">Ketuk kawasan untuk melihat tempat makannya. Posisi hanya skema, bukan peta asli.</p>
-<div class="map"><svg class="rd" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C30 38 60 48 100 30" style="stroke:light-dark(#e2d3c6,#3a2a21)" stroke-width="2.5" fill="none"/><path d="M40 0 C42 40 48 70 60 100" style="stroke:light-dark(#e2d3c6,#3a2a21)" stroke-width="2.5" fill="none"/><path d="M0 70 C40 66 70 74 100 60" style="stroke:light-dark(#ecdfd4,#2f2219)" stroke-width="1.5" fill="none"/></svg>
-${Object.entries(POS).filter(([k])=>cnt[k]).map(([k,[x,y]])=>`<button class="pin" data-kw="${esc(k)}" style="left:${x}%;top:${y}%">${esc(k)}<i>${cnt[k]}</i></button>`).join('')}</div>`;}
-else if(st.v==='kegiatan'){app.innerHTML=`<h1>Kegiatan <em>berdua</em></h1><div class="list">${K.map(li).join('')}</div>`;}
-else if(st.v==='simpan'){const r=P.filter(x=>isS(x.id));app.innerHTML=`<h1>Tempat <em>simpanan</em></h1>${r.length?`<div class="grid">${r.map(pc).join('')}</div>`:'<p class="empty">Belum ada. Ketuk ikon hati di kartu tempat untuk menyimpannya di sini. Simpanan hanya tersimpan di browser ini.</p>'}`;}
-else{app.innerHTML=`<h1>Acara <em>minggu ini</em></h1><div class="list">${V.map(li).join('')}</div>`;}};
+const locBtn=()=>`<button class="locb" data-loc>${PIN}<span>${me?'Dari <b>'+esc(me.name)+'</b>':'Pilih lokasi kamu'}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`;
+const pills=(L,cur,attr)=>`<div class="cats" role="group">${L.map(([n])=>`<button type="button" data-${attr}="${esc(n)}" aria-pressed="${cur===n}">${esc(n)}</button>`).join('')}</div>`;
+const render=()=>{document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===st.v?'page':'false'));
+if(st.v==='home'){const r=filtF(),on=st.q||st.food!=='Semua'||st.kw;
+app.innerHTML=`${locBtn()}
+<h1>Yuk kesini, <em>ngapain aja ya?</em></h1>
+<div class="sr"><label class="vh" for="q">Cari</label><input id="q" type="search" placeholder="Cari tempat, menu atau ruko" value="${esc(st.q)}" autocomplete="off"><span class="sb" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span></div>
+<h2 class="lbl">Pilih kawasan</h2>
+<div class="kws"><button type="button" data-kw="" aria-pressed="${!st.kw}"><span class="kim all"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><b>Semua</b><small>${P.length} tempat</small></button>${KWORDER.filter(k=>cnt[k]).map(k=>`<button type="button" data-kw="${esc(k)}" aria-pressed="${st.kw===k}"><span class="kim">${KIMG[k]?`<img src="img/kw/${KIMG[k]}.jpg" alt="" loading="lazy" width="300" height="160">`:''}</span><b>${esc(k)}</b><small>${cnt[k]} tempat</small></button>`).join('')}</div>
+<h2 class="lbl">Mau makan apa?</h2>
+${pills(FOOD,st.food,'c')}
+${on?`<h2 class="sec">${st.kw?esc(st.kw):'Semua kawasan'}${st.food!=='Semua'?' · '+esc(st.food):''} <small class="n">${r.length} tempat${me?' · terdekat dulu':''}</small>${st.kw||st.food!=='Semua'?'<button class="lk" data-reset>Reset</button>':''}</h2>${r.length?`<div class="grid">${r.map(pc).join('')}</div>`:'<p class="empty">Belum ada yang cocok di sini. Coba jenis makanan lain atau kawasan lain.</p>'}`:
+`<h2 class="sec">Acara & promo <button class="lk" data-go="acara">Lihat semua</button></h2><div class="deals">${V.map(x=>`<button class="deal" data-id="${x.id}"><small>${esc(x.when)}</small><b>${esc(x.nm)}</b><span>${esc(x.cost)} · ${esc(short(x.loc))}</span></button>`).join('')}</div>
+<h2 class="sec">Kegiatan berdua <button class="lk" data-go="kegiatan">Lihat ${K.length}</button></h2><div class="hs">${byD(K).slice(0,10).map(pc).join('')}</div>
+<h2 class="sec">Lagi ramai</h2><div class="grid">${byD(P.filter(x=>x.vr)).slice(0,8).map(pc).join('')}</div>
+<h2 class="sec">${me?'Tempat makan terdekat':'Semua tempat makan'} <small class="n">${P.length}</small></h2><div class="grid">${byD(P.filter(x=>!x.vr)).map(pc).join('')}</div>`}
+<p class="foot">Data dari artikel, TikTok dan Instagram. Acara diperbarui otomatis tiap Jumat pagi. Jarak hanya perkiraan; cek jam buka sebelum berangkat.</p>`;}
+else if(st.v==='kegiatan'){const r=filtA();app.innerHTML=`${locBtn()}<h1>Kegiatan <em>berdua</em></h1><p class="sub">${K.length} ide main, olahraga, jalan sore dan hiburan di Gading Serpong, Alam Sutera dan BSD.</p>${pills(ACT,st.act,'a')}<h2 class="sec">${esc(st.act)} <small class="n">${r.length} kegiatan${me?' · terdekat dulu':''}</small></h2><div class="grid">${r.map(pc).join('')}</div>`;}
+else if(st.v==='simpan'){const r=byD(ALL.filter(x=>isS(x.id)));app.innerHTML=`<h1>Tempat <em>favorit</em></h1>${r.length?`<div class="grid">${r.map(pc).join('')}</div>`:'<p class="empty">Belum ada. Ketuk ikon hati di kartu tempat untuk menyimpannya di sini. Favorit hanya tersimpan di browser ini.</p>'}`;}
+else{app.innerHTML=`<h1>Acara <em>minggu ini</em></h1><p class="sub">Diperbarui otomatis setiap Jumat pagi.</p><div class="list">${V.map(li).join('')}</div>`;}};
+const sheet=document.getElementById('sheet');
+const openLoc=()=>{sheet.innerHTML=`<div class="sh" role="dialog" aria-modal="true" aria-labelledby="lt"><div class="hd"><h3 id="lt">Mulai dari mana?</h3><button class="x" data-close aria-label="Tutup">×</button></div><p class="sub">Tempat akan diurutkan dari yang paling dekat.</p>
+<button class="opt gps" data-gps>${PIN}<span><b>Pakai lokasi saya sekarang</b><small>Butuh izin lokasi dari browser</small></span></button><p class="err" id="gerr" hidden></p>
+<div class="opts">${PRESET.map(([n],i)=>`<button class="opt" data-pre="${i}" aria-pressed="${me&&me.name===n}">${esc(n)}</button>`).join('')}</div>
+${me?'<button class="clr" data-noloc>Jangan pakai lokasi</button>':''}</div>`;sheet.hidden=false;sheet.querySelector('.x').focus()};
+const setMe=v=>{me=v;try{v?localStorage.setItem('ykb-loc',JSON.stringify(v)):localStorage.removeItem('ykb-loc')}catch(_){}sheet.hidden=true;render()};
+sheet.addEventListener('click',e=>{if(e.target===sheet||e.target.closest('[data-close]')){sheet.hidden=true;return}
+const p=e.target.closest('[data-pre]');if(p){const [n,a,b]=PRESET[+p.dataset.pre];setMe({name:n,lat:a,lng:b});return}
+if(e.target.closest('[data-noloc]')){setMe(null);return}
+if(e.target.closest('[data-gps]')){const er=document.getElementById('gerr');er.hidden=false;er.textContent='Mencari lokasi…';
+if(!navigator.geolocation){er.textContent='Browser ini tidak mendukung lokasi. Pilih kawasan di bawah.';return}
+navigator.geolocation.getCurrentPosition(g=>setMe({name:'lokasi saya',lat:g.coords.latitude,lng:g.coords.longitude}),()=>{er.textContent='Lokasi tidak bisa diakses di sini. Pilih kawasan terdekat di bawah.'},{timeout:8000})}});
 const open=id=>{const x=ALL.find(y=>y.id===id);if(!x)return;const qn=x.nm.replace(/\s*\(.*\)/,'')+area(x.loc);const d=document.getElementById('det');
-d.innerHTML=`<div class="in"><div class="hero${x.img?' ph':''}">${x.img?`<img src="${x.img}" alt="Foto ${esc(x.nm)}">`:esc(ini(x))}<button class="bk" data-back aria-label="Kembali">←</button></div><div class="bd"><div class="row"><h3>${esc(x.nm)}</h3>${x.t==='makan'?`<button class="sv" style="position:static" data-sv="${x.id}" aria-label="Simpan">${heart(x.id)}</button>`:''}</div>
-<p>${esc(x.when?x.when+' · ':'')}${esc(x.kw)}${x.cat?' · '+esc(x.cat):''}</p><div class="pr" style="margin-top:6px">${esc(x.cost)}</div>
+d.innerHTML=`<div class="in"><div class="hero${x.img?' ph':''}">${x.img?`<img src="${x.img}" alt="Foto ${esc(x.nm)}">`:esc(ini(x))}<button class="bk" data-back aria-label="Kembali"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button></div><div class="bd"><div class="row"><h3>${esc(x.nm)}</h3>${x.t!=='acara'?`<button class="sv st" data-sv="${x.id}" aria-label="Simpan ke favorit" aria-pressed="${isS(x.id)}">${heart(x.id)}</button>`:''}</div>
+<p>${esc(x.when?x.when+' · ':'')}${esc(x.kw)}${x.cat?' · '+esc(x.cat):''}${dtxt(x)?' · '+dtxt(x):''}</p><div class="pr big">${esc(x.cost)}</div>
 <h4>Lokasi</h4><p>${esc(x.loc)}</p>${x.tip?`<h4>Jam buka & tips</h4><p>${esc(x.tip)}</p>`:''}
 <h4>${x.t==='makan'?'Menu andalan':x.t==='acara'?'Keterangan':'Yang seru'}</h4><div class="ing">${x.good.split(/,\s*/).map(s=>`<span>${esc(s)}</span>`).join('')}</div>
 ${x.nh||x.vr?`<h4>Info</h4><div class="ing">${x.nh?'<span>non-halal</span>':''}${x.vr?'<span>lagi ramai</span>':''}</div>`:''}
 <div class="acts"><a class="b1" href="${maps(qn)}" target="_blank" rel="noopener">Buka di Maps</a><a class="b2" href="${imgs(qn)}" target="_blank" rel="noopener">${x.t==='makan'?'Foto menu':'Foto lainnya'}</a></div></div></div>`;
 d.hidden=false;d.scrollTop=0;d.querySelector('.bk').focus();};
-const toggle=id=>{saved=isS(id)?saved.filter(s=>s!==id):[...saved,id];try{localStorage.setItem('ykb-saved',JSON.stringify(saved))}catch(_){}document.querySelectorAll(`[data-sv="${id}"]`).forEach(b=>b.innerHTML=heart(id));if(st.v==='simpan')render()};
+const toggle=id=>{saved=isS(id)?saved.filter(s=>s!==id):[...saved,id];try{localStorage.setItem('ykb-saved',JSON.stringify(saved))}catch(_){}document.querySelectorAll(`[data-sv="${id}"]`).forEach(b=>{b.innerHTML=heart(id);b.setAttribute('aria-pressed',isS(id))});if(st.v==='simpan')render()};
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.v=b.dataset.v;render();scrollTo(0,0)}});
 app.addEventListener('input',e=>{if(e.target.id==='q'){st.q=e.target.value;const p=e.target.selectionStart;render();const n=document.getElementById('q');n.focus();n.setSelectionRange(p,p)}});
-const keepX=sel=>{const el=app.querySelector(sel);return el?el.scrollLeft:0};
+const keep=f=>{const a=app.querySelector('.kws'),b=app.querySelector('.cats'),sa=a?a.scrollLeft:0,sb=b?b.scrollLeft:0;f();const a2=app.querySelector('.kws'),b2=app.querySelector('.cats');if(a2)a2.scrollLeft=sa;if(b2)b2.scrollLeft=sb};
 const onClick=e=>{const s=e.target.closest('[data-sv]');if(s){e.stopPropagation();toggle(s.dataset.sv);return}
 if(e.target.closest('[data-back]')){document.getElementById('det').hidden=true;return}
+if(e.target.closest('[data-loc]')){openLoc();return}
 const g=e.target.closest('[data-go]');if(g){st.v=g.dataset.go;render();scrollTo(0,0);return}
 if(e.target.closest('[data-reset]')){st.kw='';st.food='Semua';render();return}
-const k=e.target.closest('[data-kw]');if(k){const a=keepX('.kws'),b=keepX('.cats'),fromMap=st.v!=='home';st.kw=k.dataset.kw;st.v='home';render();app.querySelector('.kws').scrollLeft=a;app.querySelector('.cats').scrollLeft=b;if(fromMap)scrollTo(0,0);return}
-const c=e.target.closest('[data-c]');if(c){const a=keepX('.kws'),b=keepX('.cats');st.food=c.dataset.c;render();app.querySelector('.kws').scrollLeft=a;app.querySelector('.cats').scrollLeft=b;return}
+const k=e.target.closest('[data-kw]');if(k){keep(()=>{st.kw=k.dataset.kw;render()});return}
+const c=e.target.closest('[data-c]');if(c){keep(()=>{st.food=c.dataset.c;render()});return}
+const a=e.target.closest('[data-a]');if(a){keep(()=>{st.act=a.dataset.a;render()});return}
 const o=e.target.closest('[data-id]');if(o)open(o.dataset.id)};
 app.addEventListener('click',onClick);document.getElementById('det').addEventListener('click',onClick);
 app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.pc'))open(e.target.dataset.id)});
-addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('det').hidden=true});
+addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('det').hidden=true;sheet.hidden=true}});
 render();
 }
 </script>
