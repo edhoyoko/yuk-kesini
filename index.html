@@ -4,72 +4,77 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mau makan apa hari ini?</title>
-<meta name="claude:search" content="Daftar rekomendasi tempat makan dan kegiatan pasangan di Gading Serpong, Alam Sutera dan BSD, bisa difilter per kawasan ruko seperti Hampton, Aniva, Goldfinch dan Maggiore. Tabel berisi nama tempat, lokasi, kisaran biaya, estimasi waktu berkendara, menu andalan, link foto lokasi dan menu, serta tips. Bisa difilter per jenis makanan dan diacak untuk memilih tempat. Mirip panduan kuliner atau food guide lokal.">
+<meta name="claude:search" content="Panduan cepat tempat makan, kegiatan dan acara di Gading Serpong, Alam Sutera dan BSD. Cari dengan kotak pencarian atau pilihan cepat seperti bakmi, date night, murah dan dekat, lalu buka kartu tempat untuk detail, foto dan arah. Mirip aplikasi pesan antar makanan atau food guide lokal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#1a1412);--card:light-dark(#fff,#241c19);--ink:light-dark(#1f1714,#f6eee8);--mute:light-dark(#6b5d56,#bcaea6);--chili:#c8361f;--saffron:#ffc23d;--line:light-dark(#eadfd4,#3a2e29)}
+:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#17110f);--card:light-dark(#fff,#231a17);--ink:light-dark(#1f1714,#f6eee8);--mute:light-dark(#6b5d56,#bcaea6);--chili:#c8361f;--saffron:#ffc23d;--line:light-dark(#eadfd4,#3a2e29);--soft:light-dark(#fdeee0,#33251f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
-header{background:var(--chili);color:#fff;padding:clamp(28px,5vw,60px) 0 28px}
-h1{font:800 clamp(32px,5.5vw,52px)/1.05 Sora,system-ui,sans-serif;margin:0 0 12px}
-header p{max-width:68ch;margin:0 0 6px;color:#ffe5dc}
-.pick{margin-top:22px;background:rgba(0,0,0,.18);border-radius:16px;padding:18px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
-.pick button{font:700 16px "Plus Jakarta Sans",sans-serif;background:var(--saffron);color:#1f1714;border:0;border-radius:12px;padding:12px 18px;min-height:48px;cursor:pointer}
-.pick button:focus-visible,.chips button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-#res{font-size:17px}#res b{color:var(--saffron)}
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 8px}
-.jn{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);padding-bottom:10px}
-.jn select{font:16px "Plus Jakarta Sans",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px}
-.jn select:focus-visible{outline:3px solid var(--chili)}
-.vr{background:light-dark(#ffe9a8,#4d3d10)}
-#empty{padding:16px;background:var(--card);border-radius:12px;color:var(--mute)}
-.chips button{flex:none;font:600 14px "Plus Jakarta Sans",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer}
+header{background:var(--chili);color:#fff;padding:18px 0 14px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font:800 clamp(24px,4.5vw,36px)/1.05 Sora,system-ui,sans-serif;margin:0}
+header p{margin:4px 0 0;color:#ffe2d8;font-size:14px}
+#go{flex:none;background:var(--saffron);color:#1f1714;border:0;border-radius:12px;padding:10px 14px;min-height:44px;font-weight:700;cursor:pointer}
+.bar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0 0}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--soft);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;background:none;border-radius:9px;min-height:40px;font-weight:700;cursor:pointer;color:var(--mute)}
+.seg button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.search{display:flex;gap:8px;margin-top:10px}
+.search input{flex:1;font-size:16px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;min-height:46px}
+.search select{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 10px;min-height:46px;max-width:42%}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 13px;min-height:40px;font-size:14px;font-weight:600;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-main{padding:24px 0 40px}
-h2{font:700 26px/1.1 Sora,sans-serif;margin:28px 0 6px}
-.sub{color:var(--mute);margin:0 0 12px;font-size:15px}
-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:15px}
-th{text-align:left;font-size:13px;color:var(--mute);font-weight:700;padding:10px;border-bottom:2px solid var(--line);background:light-dark(#fbf3ea,#2b221e)}
-td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-td.n{font-weight:700;color:var(--chili);width:2.5em}
-td.nm b{display:block;font-size:16px}
-.cat{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:light-dark(#fde7cf,#4a3424);margin-top:4px}
-.nh{background:light-dark(#ffd9d2,#5a2a22)}
-td.c{white-space:nowrap;font-weight:700}
-td.t{white-space:nowrap}
-.ph a{display:inline-block;margin:0 6px 6px 0;padding:6px 10px;border-radius:8px;background:var(--saffron);color:#1f1714;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap}
-.ph a.m{background:light-dark(#1f1714,#f6eee8);color:var(--bg)}
-.tip{color:var(--mute);font-size:14px}
-.note{font-size:13px;color:var(--mute);max-width:80ch;margin-top:24px}
-@media(max-width:860px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-size:13px}.stack td:empty{display:none}.pick{grid-template-columns:1fr}}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+main{padding:14px 0 40px}
+.sec{margin:14px 0 22px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+h2{font:700 20px/1.15 Sora,sans-serif;margin:0}
+.sh button{border:0;background:none;color:var(--chili);font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,280px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.row>*{scroll-snap-align:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.card{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.card:hover{border-color:var(--chili)}
+.card b{font-size:16px;line-height:1.25}
+.meta{font-size:13px;color:var(--mute)}
+.good{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--soft)}
+.tag.vr{background:light-dark(#ffe9a8,#4d3d10)}.tag.nh{background:light-dark(#ffd9d2,#5a2a22)}
+.price{font-weight:700}
+.ev .when{font-weight:700;color:var(--chili);font-size:13px}
+.count{color:var(--mute);font-size:14px;margin:0 0 10px}
+.empty{background:var(--card);border-radius:14px;padding:18px;color:var(--mute)}
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.panel{background:var(--card);width:min(560px,100%);max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 20px 28px}
+@media(min-width:700px){.sheet{align-items:center}.panel{border-radius:20px}}
+.panel h3{font:700 24px/1.15 Sora,sans-serif;margin:4px 0 6px}
+.panel dl{display:grid;grid-template-columns:7em 1fr;gap:8px 12px;margin:14px 0;font-size:15px}
+.panel dt{color:var(--mute)}.panel dd{margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts a,.acts button{flex:1 1 140px;text-align:center;text-decoration:none;border:0;border-radius:12px;padding:12px;min-height:46px;font-weight:700;cursor:pointer}
+.a1{background:var(--saffron);color:#1f1714}.a2{background:var(--ink);color:var(--bg)}.a3{background:var(--soft);color:var(--ink)}
+.x{float:right;border:0;background:var(--soft);border-radius:99px;width:40px;height:40px;font-size:20px;cursor:pointer;color:var(--ink)}
+.note{font-size:13px;color:var(--mute);max-width:80ch}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header><div class="wrap">
-<h1>Mau makan apa hari ini?</h1>
-<p>89 tempat makan, 15 kegiatan dan acara minggu ini berdua di Gading Serpong, Alam Sutera dan BSD. Waktu tempuh dihitung naik mobil dari Cluster Tesla, Summarecon Serpong, di jam tidak macet.</p>
-<div class="pick"><button id="go" type="button">Acak, pilihkan satu</button><div id="res" aria-live="polite">Bingung? Pilih filter di bawah dulu kalau mau, lalu tekan tombolnya.</div></div>
-</div></header>
-<div class="bar"><div class="wrap"><div class="chips" id="chips" aria-label="Kawasan"></div><label class="jn">Jenis makanan <select id="jenis"><option value="">Semua jenis</option><option>Indonesia</option><option>Jepang &amp; Korea</option><option>Chinese</option><option>Western &amp; date night</option><option>Seafood</option><option>Sarapan &amp; jajanan</option><option>Kafe &amp; dessert</option></select></label></div></div>
-<main class="wrap">
-<h2 id="h-ev">Acara minggu ini</h2>
-<p class="sub">Diperbarui otomatis tiap Jumat. Terakhir dicek 25 Desember 2026 untuk 25 Desember – 17 Januari.</p>
-<table class="stack" id="ev"><thead><tr><th>Tanggal</th><th>Acara</th><th>Tempat</th><th>Biaya</th><th>Waktu</th><th>Keterangan</th></tr></thead><tbody></tbody></table>
-<h2 id="h-food">Kuliner</h2>
-<p class="sub">Pilih kawasan di atas, misalnya Hampton, Aniva, Goldfinch atau Maggiore, lalu saring jenis makanannya kalau perlu. Diurutkan dari yang paling dekat. Tombol Foto lokasi membuka Google Maps, tombol Foto menu langsung membuka kumpulan foto menu di Google Gambar.</p>
-<p id="empty" hidden>Belum ada tempat untuk kombinasi kawasan dan jenis ini. Coba pilih "Semua jenis".</p>
-<table class="stack" id="food"><thead><tr><th>No</th><th>Nama tempat</th><th>Lokasi</th><th>Biaya</th><th>Waktu</th><th>Apa yang enak</th><th>Foto</th><th>Tips</th></tr></thead><tbody></tbody></table>
-<h2 id="h-act">Kegiatan berdua</h2>
-<p class="sub">Bisa digabung dengan tempat makan di dekatnya, misalnya Scientia Square Park pagi lalu sarapan Bakmi Asui.</p>
-<table class="stack" id="act"><thead><tr><th>No</th><th>Nama tempat</th><th>Lokasi</th><th>Biaya</th><th>Waktu</th><th>Apa yang seru</th><th>Foto</th><th>Tips</th></tr></thead><tbody></tbody></table>
-<p class="note">Biaya per orang kecuali disebut lain, dari artikel kuliner 2025–2026 (Merdeka, HaiBunda, iNews, Grab, IDN Times, Liputan6, Akurat) dan video kuliner TikTok; harga bertanda ± adalah perkiraan; harga dan jam buka bisa berubah, jadi cek Maps sebelum berangkat. Waktu tempuh adalah perkiraan, bisa dua kali lipat di jam pulang kantor atau malam minggu. Label "non-halal" ditandai merah.</p>
-</main>
+<header><div class="wrap top"><div><h1>Mau makan apa hari ini?</h1><p>Gading Serpong, Alam Sutera, BSD · waktu dari Cluster Tesla</p></div><button id="go" type="button">Acak</button></div></header>
+<div class="bar"><div class="wrap">
+<div class="seg" role="tablist"><button role="tab" data-v="makan" aria-selected="true">Makan</button><button role="tab" data-v="kegiatan" aria-selected="false">Kegiatan</button><button role="tab" data-v="acara" aria-selected="false">Acara</button></div>
+<div class="search" id="sbox"><input id="q" type="search" placeholder="Cari: bakmi, matcha, steak, Aniva…" autocomplete="off" aria-label="Cari tempat atau makanan"><select id="kw" aria-label="Kawasan"><option value="">Semua kawasan</option></select></div>
+<div class="chips" id="chips"></div>
+</div></div>
+<main class="wrap" id="main"></main>
+<p class="wrap note">Harga dan jam buka dari artikel kuliner 2025–2026 dan video TikTok; harga bertanda ± adalah perkiraan. Waktu tempuh naik mobil di jam tidak macet. Diperbarui otomatis tiap Jumat.</p>
+<div class="sheet" id="sheet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="st" id="panel"></div></div>
 <script>
 {
 const F=[
@@ -181,11 +186,6 @@ const A=[
 ["Mancing di Tirtonadi BSD","Taman & alam","Pemancingan dan Rumah Makan Tirtonadi, BSD City","± Rp 50–150 rb","20–25 mnt","Mancing berdua, lalu ikan hasil pancingan dibakar di tempat","Seru untuk pagi atau sore akhir pekan"],
 ["Kulineran malam Pasar Modern Paramount","Mal & hiburan","Pasar Modern Paramount, Gading Serpong","± Rp 50–100 rb berdua","8–10 mnt","Jajan dari satu tenda ke tenda lain","Ramai setelah jam 18.00"]
 ];
-const mins=r=>parseInt(r[4].replace(/\D*/,''))||99;F.sort((a,b)=>mins(a)-mins(b));A.sort((a,b)=>mins(a)-mins(b));
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const maps=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+' Tangerang');
-const imgs=q=>'https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q+' menu');
-const area=l=>/Alam Sutera|BSD|Living World/.test(l)?'':' Gading Serpong';
 const E=[
 ["Setiap hari","The Hood Gading Serpong (baru buka 17 Des)","Jl. Symphonia Boulevard W 001, Summarecon Serpong","Gratis masuk","± 8–10 mnt","Kawasan tepi danau 16 ha, perahu kayuh, 50+ tenant (Baan Charoen, HOBO, Kembang Deli, Chagee), bioskop XXI. Musik mulai 19.00, sebagian acara sampai awal Januari"],
 ["s.d. 3 Jan","A Classical Christmas Wunderland","AEON Mall BSD City","Gratis","20–25 mnt","Christmas market, Santa's parade, paduan suara, pop up merchandise Disney"],
@@ -196,33 +196,60 @@ const E=[
 ["16 Jan","Sound Groove Festival Vol. 5","Uptown Park, Summarecon Mal Serpong","Cek tiket","5–8 mnt","Festival musik"],
 ["17 Jan","LaLaLa Fest 2027","ICE BSD City","Cek tiket","25 mnt","Festival musik"]
 ];
-document.querySelector('#ev tbody').innerHTML=E.map(r=>'<tr>'+r.map((c,i)=>`<td${i===0?' class="t"':i===3?' class="c"':''}>${esc(c)}</td>`).join('')+'</tr>').join('');
+const mins=r=>parseInt(String(r[4]).replace(/\D*/,''))||99;
+F.sort((a,b)=>mins(a)-mins(b));A.sort((a,b)=>mins(a)-mins(b));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KW=[['Hampton',/Hampton/],['Aniva',/Aniva/],['Goldfinch',/Goldfinch/],['Maggiore',/Maggiore|Magiore/],['Madison Grande',/Madison/],['Pisa Grande & Paramount',/Pisa Grande|Paramount/],['Summarecon Mal & Scientia',/Summarecon Mal|Summarecon Serpong|Downtown|Sentra Gading|Scientia|Symphonia/],['Mendrisio & Sorrento',/Mendrisio|Sorrento/],['Boulevard & Golf',/Golden 8|Frankfurt|Crystal|Glaze|Ki Hajar|Kelapa Puan|Vienna|Beryl|Opal|Boulevard/],['Alam Sutera',/Alam Sutera|Living World|Jalur Sutera|Alam Utama/],['BSD',/BSD/]];
 const kw=l=>(KW.find(([,re])=>re.test(l))||['Gading Serpong lainnya'])[0];
-const row=(r,i,act)=>{const[nm,cat,loc,cost,t,good,tip,nh,vr]=r;const q=nm.replace(/\s*\(.*\)/,'')+area(loc);
-return `<tr data-kw="${esc(kw(loc))}" data-cat="${esc(cat)}"><td class="n">${i+1}</td><td class="nm"><b>${esc(nm)}</b><span class="cat">${esc(kw(loc))}</span> <span class="cat">${esc(cat)}</span>${vr?' <span class="cat vr">viral TikTok</span>':''}${nh?' <span class="cat nh">non-halal</span>':''}</td><td>${esc(loc)}</td><td class="c">${esc(cost)}</td><td class="t">${esc(t)}</td><td>${esc(good)}</td><td class="ph"><a href="${maps(q)}" target="_blank" rel="noopener">Foto lokasi</a>${act?'':`<a class="m" href="${imgs(q)}" target="_blank" rel="noopener">Foto menu</a>`}</td><td class="tip">${esc(tip)}</td></tr>`};
-const renum=()=>['#food','#act'].forEach(t=>{let n=0;document.querySelectorAll(t+' tbody tr').forEach(tr=>{if(!tr.hidden)tr.cells[0].textContent=++n})});
-document.querySelector('#food tbody').innerHTML=F.map((r,i)=>row(r,i,0)).join('');
-document.querySelector('#act tbody').innerHTML=A.map((r,i)=>row(r,i,1)).join('');
-const used=new Set(F.map(r=>kw(r[2])));
-const cats=['Semua','Viral TikTok',...KW.map(k=>k[0]).filter(k=>used.has(k)),...(used.has('Gading Serpong lainnya')?['Gading Serpong lainnya']:[]),'Kegiatan berdua'];
-const chips=document.getElementById('chips'),jenis=document.getElementById('jenis');let cur='Semua';
-chips.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c==='Semua'}">${esc(c)}</button>`).join('');
-const VR=new Set(F.filter(r=>r[8]).map(r=>r[0]));
-const match=r=>(cur==='Semua'||(cur==='Viral TikTok'?r[8]:kw(r[2])===cur))&&(!jenis.value||r[1]===jenis.value);
-const apply=()=>{const act=cur==='Kegiatan berdua';
-document.querySelectorAll('#food tbody tr').forEach((tr,i)=>tr.hidden=!match(SF[i]));
-const none=!act&&!SF.some(match);document.getElementById('empty').hidden=!none;
-['food','h-food'].forEach(id=>document.getElementById(id).hidden=act);document.getElementById('h-food').nextElementSibling.hidden=act;
-const showAct=cur==='Semua'||act;['act','h-act'].forEach(id=>document.getElementById(id).hidden=!showAct);document.getElementById('h-act').nextElementSibling.hidden=!showAct;jenis.disabled=act;renum();};
-const SF=F;
-chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.textContent;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));apply();try{localStorage.setItem('kgs-kw',cur)}catch(_){}});
-jenis.addEventListener('change',apply);
-try{const s=localStorage.getItem('kgs-kw');if(s&&cats.includes(s)){cur=s;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.textContent===s));}}catch(_){}
-apply();
-document.getElementById('go').addEventListener('click',()=>{const pool=cur==='Kegiatan berdua'?A:F.filter(match);if(!pool.length)return;const r=pool[Math.floor(Math.random()*pool.length)];
-document.getElementById('res').innerHTML=`Hari ini: <b>${esc(r[0])}</b>, ${esc(r[4])} dari rumah, ${esc(r[3])}. Coba ${esc(r[5].split(',')[0].toLowerCase())}.`});
-addEventListener('claude:export',e=>e.detail.setRows('#food',[...F,...A].map((r,i)=>({No:i+1,'Nama tempat':r[0],Kawasan:kw(r[2]),Jenis:r[1],Lokasi:r[2],Biaya:r[3],Waktu:r[4],'Yang enak':r[5],Tips:r[6]}))));
+const price=c=>{const m=String(c).match(/(\d+(?:[.,]\d+)?)\s*(?:–\s*\d+(?:[.,]\d+)?\s*)?(rb|jt)?/);if(!m)return 999;const n=parseFloat(m[1].replace(',','.'));return m[2]==='jt'?n*1000:n};
+const area=l=>/Alam Sutera|BSD|Living World/.test(l)?'':' Gading Serpong';
+const maps=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+' Tangerang');
+const imgs=q=>'https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q+' menu');
+const P=F.map((r,i)=>({id:'f'+i,t:'makan',nm:r[0],cat:r[1],loc:r[2],cost:r[3],time:r[4],good:r[5],tip:r[6],nh:!!r[7],vr:!!r[8],kw:kw(r[2]),m:mins(r),p:price(r[3])}));
+const K=A.map((r,i)=>({id:'a'+i,t:'kegiatan',nm:r[0],cat:r[1],loc:r[2],cost:r[3],time:r[4],good:r[5],tip:r[6],kw:kw(r[2]),m:mins(r),p:price(r[3])}));
+const V=E.map((r,i)=>({id:'e'+i,t:'acara',when:r[0],nm:r[1],loc:r[2],cost:r[3],time:r[4],good:r[5],kw:kw(r[2]),m:mins(r)}));
+const ALL=[...P,...K,...V];
+const NOODLE=/bakmi|bakmie|mie |mie,|misua|udon|ramen|kwetiau|pangsit/i;
+const QUICK={makan:[
+['Dekat (≤10 mnt)',x=>x.m<=10],['Murah (≤Rp 50 rb)',x=>x.p<=50],['Halal saja',x=>!x.nh],['Viral TikTok',x=>x.vr],['Date night',x=>x.cat==='Western & date night'||/romantis|anniversary|malam spesial|date/i.test(x.tip)],
+['Bakmi & mie',x=>NOODLE.test(x.nm+' '+x.good)],['Jepang & Korea',x=>x.cat==='Jepang & Korea'],['Indonesia',x=>x.cat==='Indonesia'],['Chinese',x=>x.cat==='Chinese'],['Seafood',x=>x.cat==='Seafood'],['Ngopi & dessert',x=>x.cat==='Kafe & dessert'],['Sarapan',x=>x.cat==='Sarapan & jajanan'||/sarapan|06\.|07\.|05\./i.test(x.tip)]],
+kegiatan:[['Dekat (≤10 mnt)',x=>x.m<=10],['Gratis',x=>/gratis/i.test(x.cost)],['Taman & alam',x=>x.cat==='Taman & alam'],['Main & olahraga',x=>x.cat==='Main & olahraga'],['Mal & hiburan',x=>x.cat==='Mal & hiburan']],
+acara:[['Gratis',x=>/gratis/i.test(x.cost)],['Dekat (≤10 mnt)',x=>x.m<=10]]};
+let st={v:'makan',q:'',kw:'',on:[]};
+try{const s=JSON.parse(localStorage.getItem('yk-state')||'null');if(s&&QUICK[s.v])st={...st,...s,q:''}}catch(_){}
+const $=i=>document.getElementById(i),main=$('main'),q=$('q'),kwSel=$('kw'),chips=$('chips');
+kwSel.innerHTML+=[...KW.map(k=>k[0]),'Gading Serpong lainnya'].filter(k=>ALL.some(x=>x.kw===k)).map(k=>`<option>${esc(k)}</option>`).join('');
+const card=x=>`<button class="card${x.t==='acara'?' ev':''}" type="button" data-id="${x.id}">${x.when?`<span class="when">${esc(x.when)}</span>`:''}<b>${esc(x.nm)}</b><span class="meta">${esc(x.kw)} · ${esc(x.time)} · <span class="price">${esc(x.cost)}</span></span><span class="good">${esc(x.good)}</span><span class="tags">${x.cat?`<span class="tag">${esc(x.cat)}</span>`:''}${x.vr?'<span class="tag vr">viral TikTok</span>':''}${x.nh?'<span class="tag nh">non-halal</span>':''}</span></button>`;
+const pool=()=>({makan:P,kegiatan:K,acara:V})[st.v];
+const active=()=>st.q||st.kw||st.on.length;
+const filt=()=>{const qs=st.q.toLowerCase().trim(),fs=QUICK[st.v].filter(([n])=>st.on.includes(n)).map(([,f])=>f);
+return pool().filter(x=>(!st.kw||x.kw===st.kw)&&fs.every(f=>f(x))&&(!qs||[x.nm,x.cat,x.loc,x.good,x.tip,x.kw].join(' ').toLowerCase().includes(qs)))};
+const sec=(title,items,more)=>items.length?`<section class="sec"><div class="sh"><h2>${esc(title)}</h2>${more?`<button type="button" data-more="${esc(more)}">Lihat semua</button>`:''}</div><div class="row">${items.map(card).join('')}</div></section>`:'';
+const render=()=>{
+document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===st.v));
+chips.innerHTML=QUICK[st.v].map(([n])=>`<button type="button" aria-pressed="${st.on.includes(n)}">${esc(n)}</button>`).join('');
+q.value=st.q;kwSel.value=st.kw;
+if(active()||st.v!=='makan'){const r=filt();
+main.innerHTML=`<p class="count">${r.length} ${st.v==='acara'?'acara':'tempat'}${active()?' cocok':''}, urut dari yang paling dekat${st.v==='acara'?'':''}</p>`+(r.length?`<div class="grid">${r.map(card).join('')}</div>`:`<p class="empty">Belum ada yang cocok. Coba hapus satu pilihan atau kata kunci.</p>`);}
+else{const near=P.filter(x=>x.m<=8),vr=P.filter(x=>x.vr),date=P.filter(QUICK.makan[4][1]),pagi=P.filter(QUICK.makan[11][1]),cheap=P.filter(x=>x.p<=40);
+main.innerHTML=sec('Acara minggu ini',V.slice(0,8),'acara')+sec('Paling dekat dari rumah',near,'Dekat (≤10 mnt)')+sec('Lagi viral di TikTok',vr,'Viral TikTok')+sec('Buat date night',date,'Date night')+sec('Sarapan & pagi',pagi,'Sarapan')+sec('Hemat, di bawah Rp 40 rb',cheap,'Murah (≤Rp 50 rb)')+`<p class="count">Total ${P.length} tempat makan. Ketik di kotak cari atau pilih kawasan untuk menyaring.</p>`;}
+try{localStorage.setItem('yk-state',JSON.stringify({v:st.v,kw:st.kw,on:st.on}))}catch(_){}};
+const open=id=>{const x=ALL.find(y=>y.id===id);if(!x)return;const qn=x.nm.replace(/\s*\(.*\)/,'')+area(x.loc);
+$('panel').innerHTML=`<button class="x" type="button" data-close aria-label="Tutup">×</button>${x.when?`<span class="when" style="color:var(--chili);font-weight:700">${esc(x.when)}</span>`:`<span class="meta">${esc(x.kw)}${x.cat?' · '+esc(x.cat):''}</span>`}<h3 id="st">${esc(x.nm)}</h3><div class="tags">${x.vr?'<span class="tag vr">viral TikTok</span>':''}${x.nh?'<span class="tag nh">non-halal</span>':''}</div>
+<dl><dt>Lokasi</dt><dd>${esc(x.loc)}</dd><dt>Biaya</dt><dd>${esc(x.cost)}</dd><dt>Waktu</dt><dd>${esc(x.time)} dari Cluster Tesla</dd><dt>${x.t==='makan'?'Yang enak':'Yang seru'}</dt><dd>${esc(x.good)}</dd>${x.tip?`<dt>Tips</dt><dd>${esc(x.tip)}</dd>`:''}</dl>
+<div class="acts"><a class="a1" href="${maps(qn)}" target="_blank" rel="noopener">Arah & foto lokasi</a>${x.t==='makan'?`<a class="a2" href="${imgs(qn)}" target="_blank" rel="noopener">Foto menu</a>`:''}<button class="a3" type="button" data-close>Tutup</button></div>`;
+$('sheet').hidden=false;$('panel').querySelector('.x').focus();};
+const close=()=>{$('sheet').hidden=true};
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.v=b.dataset.v;st.on=[];render();scrollTo(0,0)});
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=b.textContent;st.on=st.on.includes(n)?st.on.filter(x=>x!==n):[...st.on,n];render()});
+q.addEventListener('input',()=>{st.q=q.value;render()});
+kwSel.addEventListener('change',()=>{st.kw=kwSel.value;render()});
+main.addEventListener('click',e=>{const m=e.target.closest('[data-more]');if(m){const v=m.dataset.more;if(v==='acara'){st.v='acara';st.on=[]}else st.on=[v];render();scrollTo(0,0);return}const c=e.target.closest('.card');if(c)open(c.dataset.id)});
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.closest('[data-close]'))close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('go').addEventListener('click',()=>{const r=active()?filt():pool();if(r.length)open(r[Math.floor(Math.random()*r.length)].id)});
+addEventListener('claude:export',e=>e.detail.setRows('#main',ALL.map(x=>({Jenis:x.t,'Nama tempat':x.nm,Kawasan:x.kw,Kategori:x.cat||x.when||'',Lokasi:x.loc,Biaya:x.cost,Waktu:x.time,'Yang enak':x.good,Tips:x.tip||''}))));
+render();
 }
 </script>
 </body>
