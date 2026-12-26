@@ -304,12 +304,13 @@ const KWORDER=['Hampton','Aniva','Goldfinch','Maggiore','Madison Grande','Pisa G
 const KIMG={'Hampton':'hampton','Aniva':'aniva','Goldfinch':'goldfinch','Maggiore':'maggiore','Madison Grande':'madison-grande','Pisa Grande & Paramount':'pisa-grande-paramount','Summarecon & Scientia':'summarecon-scientia','Boulevard & Golf':'boulevard-golf','Mendrisio & Sorrento':'mendrisio-sorrento','Gading Serpong lainnya':'gading-serpong-lainnya','Alam Sutera':'alam-sutera','BSD':'bsd'};
 const CO={'Summarecon & Scientia':[-6.2407,106.6285],'Hampton':[-6.2565,106.6150],'Aniva':[-6.2685,106.6080],'Goldfinch':[-6.2335,106.6230],'Maggiore':[-6.2395,106.6110],'Madison Grande':[-6.2475,106.6090],'Pisa Grande & Paramount':[-6.2650,106.6185],'Boulevard & Golf':[-6.2450,106.6255],'Mendrisio & Sorrento':[-6.2345,106.6160],'Gading Serpong lainnya':[-6.2490,106.6220],'Alam Sutera':[-6.2235,106.6530],'BSD':[-6.3000,106.6530],'Serpong & Tangerang':[-6.2600,106.6600]};
 const LL={'Live music Paradise Walk':[-6.3420,106.6720],'Museum Benteng Heritage':[-6.1780,106.6310]};
-const PRESET=[['Cluster Tesla (rumah)',-6.2330,106.6305],...KWORDER.filter(k=>KIMG[k]).map(k=>[k,...CO[k]])];
+const PRESET=[...KWORDER.filter(k=>KIMG[k]).map(k=>[k,...CO[k]])];
 const ll=x=>LL[x.nm]||CO[x.kw];
 const km=(a,b)=>{const R=6371,r=Math.PI/180,dl=(b[0]-a[0])*r,dg=(b[1]-a[1])*r,s=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(s))*1.3};
 let st={v:'home',q:'',food:'Semua',act:'Semua',kw:''},saved=[],me=null;
 try{saved=JSON.parse(localStorage.getItem('ykb-saved')||'[]')}catch(_){}
 try{me=JSON.parse(localStorage.getItem('ykb-loc')||'null')}catch(_){}
+if(me&&!me.gps&&!CO[me.name])me=null;
 const dist=x=>me?km([me.lat,me.lng],ll(x)):null;
 const dtxt=x=>{const d=dist(x);if(d==null)return'';return d<1?'< 1 km':'± '+(Math.round(d*2)/2).toString().replace('.',',')+' km'};
 const byD=a=>me?[...a].sort((p,q)=>dist(p)-dist(q)):a;
@@ -325,7 +326,7 @@ const filtF=()=>{const f=FOOD.find(k=>k[0]===st.food)[1],q=st.q.toLowerCase().tr
 const filtA=()=>{const f=ACT.find(k=>k[0]===st.act)[1];return byD(K.filter(x=>!f||f(x)))};
 const cnt={};P.forEach(x=>cnt[x.kw]=(cnt[x.kw]||0)+1);
 const app=document.getElementById('app');
-const locBtn=()=>`<button class="locb" data-loc>${PIN}<span>${me?'Dari <b>'+esc(me.name)+'</b>':'Pilih lokasi kamu'}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`;
+const locBtn=()=>`<button class="locb" data-loc>${PIN}<span>${me?(me.gps?'Dari <b>lokasi kamu</b> (GPS)':'Dari <b>'+esc(me.name)+'</b>'):'Aktifkan lokasi kamu'}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`;
 const pills=(L,cur,attr)=>`<div class="cats" role="group">${L.map(([n])=>`<button type="button" data-${attr}="${esc(n)}" aria-pressed="${cur===n}">${esc(n)}</button>`).join('')}</div>`;
 const render=()=>{document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===st.v?'page':'false'));
 if(st.v==='home'){const r=filtF(),on=st.q||st.food!=='Semua'||st.kw;
@@ -346,8 +347,8 @@ else if(st.v==='kegiatan'){const r=filtA();app.innerHTML=`${locBtn()}<h1>Kegiata
 else if(st.v==='simpan'){const r=byD(ALL.filter(x=>isS(x.id)));app.innerHTML=`<h1>Tempat <em>favorit</em></h1>${r.length?`<div class="grid">${r.map(pc).join('')}</div>`:'<p class="empty">Belum ada. Ketuk ikon hati di kartu tempat untuk menyimpannya di sini. Favorit hanya tersimpan di browser ini.</p>'}`;}
 else{app.innerHTML=`<h1>Acara <em>minggu ini</em></h1><p class="sub">Diperbarui otomatis setiap Jumat pagi.</p><div class="list">${V.map(li).join('')}</div>`;}};
 const sheet=document.getElementById('sheet');
-const openLoc=()=>{sheet.innerHTML=`<div class="sh" role="dialog" aria-modal="true" aria-labelledby="lt"><div class="hd"><h3 id="lt">Mulai dari mana?</h3><button class="x" data-close aria-label="Tutup">×</button></div><p class="sub">Tempat akan diurutkan dari yang paling dekat.</p>
-<button class="opt gps" data-gps>${PIN}<span><b>Pakai lokasi saya sekarang</b><small>Butuh izin lokasi dari browser</small></span></button><p class="err" id="gerr" hidden></p>
+const openLoc=()=>{sheet.innerHTML=`<div class="sh" role="dialog" aria-modal="true" aria-labelledby="lt"><div class="hd"><h3 id="lt">Mulai dari mana?</h3><button class="x" data-close aria-label="Tutup">×</button></div><p class="sub">Pakai GPS HP ini supaya tempat diurutkan dari yang paling dekat. Kalau GPS tidak bisa, pilih kawasan terdekat.</p>
+<button class="opt gps" data-gps>${PIN}<span><b>Pakai GPS HP ini</b><small>Lokasi hanya dipakai di HP kamu, tidak dikirim ke mana pun</small></span></button><p class="err" id="gerr" hidden></p>
 <div class="opts">${PRESET.map(([n],i)=>`<button class="opt" data-pre="${i}" aria-pressed="${me&&me.name===n}">${esc(n)}</button>`).join('')}</div>
 ${me?'<button class="clr" data-noloc>Jangan pakai lokasi</button>':''}</div>`;sheet.hidden=false;sheet.querySelector('.x').focus()};
 const setMe=v=>{me=v;try{v?localStorage.setItem('ykb-loc',JSON.stringify(v)):localStorage.removeItem('ykb-loc')}catch(_){}sheet.hidden=true;render()};
@@ -356,7 +357,7 @@ const p=e.target.closest('[data-pre]');if(p){const [n,a,b]=PRESET[+p.dataset.pre
 if(e.target.closest('[data-noloc]')){setMe(null);return}
 if(e.target.closest('[data-gps]')){const er=document.getElementById('gerr');er.hidden=false;er.textContent='Mencari lokasi…';
 if(!navigator.geolocation){er.textContent='Browser ini tidak mendukung lokasi. Pilih kawasan di bawah.';return}
-navigator.geolocation.getCurrentPosition(g=>setMe({name:'lokasi saya',lat:g.coords.latitude,lng:g.coords.longitude}),()=>{er.textContent='Lokasi tidak bisa diakses di sini. Pilih kawasan terdekat di bawah.'},{timeout:8000})}});
+navigator.geolocation.getCurrentPosition(g=>setMe({name:'lokasi kamu',gps:1,lat:g.coords.latitude,lng:g.coords.longitude}),()=>{er.textContent='Lokasi tidak bisa diakses di sini. Pilih kawasan terdekat di bawah.'},{timeout:8000})}});
 const open=id=>{const x=ALL.find(y=>y.id===id);if(!x)return;const qn=x.nm.replace(/\s*\(.*\)/,'')+area(x.loc);const d=document.getElementById('det');
 d.innerHTML=`<div class="in"><div class="hero${x.img?' ph':''}">${x.img?`<img src="${x.img}" alt="Foto ${esc(x.nm)}">`:esc(ini(x))}<button class="bk" data-back aria-label="Kembali"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button></div><div class="bd"><div class="row"><h3>${esc(x.nm)}</h3>${x.t!=='acara'?`<button class="sv st" data-sv="${x.id}" aria-label="Simpan ke favorit" aria-pressed="${isS(x.id)}">${heart(x.id)}</button>`:''}</div>
 <p>${esc(x.when?x.when+' · ':'')}${esc(x.kw)}${x.cat?' · '+esc(x.cat):''}${dtxt(x)?' · '+dtxt(x):''}</p><div class="pr big">${esc(x.cost)}</div>
@@ -382,6 +383,7 @@ app.addEventListener('click',onClick);document.getElementById('det').addEventLis
 app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.pc'))open(e.target.dataset.id)});
 addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('det').hidden=true;sheet.hidden=true}});
 render();
+if(navigator.geolocation&&(!me||me.gps))navigator.geolocation.getCurrentPosition(g=>{me={name:'lokasi kamu',gps:1,lat:g.coords.latitude,lng:g.coords.longitude};try{localStorage.setItem('ykb-loc',JSON.stringify(me))}catch(_){}if(sheet.hidden)render()},()=>{},{timeout:10000,maximumAge:600000});
 }
 </script>
 </body>
